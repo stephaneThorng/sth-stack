@@ -12,10 +12,10 @@ tested and operated, so that a change fits the first time.
 |---|---|
 | `conventions/` | What is copied into each repository as `docs/conventions/`: the rules, the language files, the templates. Start with `conventions/README.md`. |
 | `examples/` | The examples of each language as code that compiles and passes its tests: `examples/java` for `java-examples.md`. Not copied into repositories. |
-| `scripts/` | `lint.py` checks the conventions folder (rule format, identifiers, references, wording, size, version); `check_examples.py` checks that every line of an examples file exists in `examples/`. |
+| `evals/` | Real tasks given to a fresh agent before each release, with what the result must show. See `evals/README.md`. |
+| `scripts/` | `sync.py` installs or updates `docs/conventions/` in a repository; `lint.py` checks the conventions folder (rule format, identifiers, references, wording, size, version); `check_examples.py` checks that every line of an examples file exists in `examples/`; `prepare_eval.py` prepares a real-task check. |
 
-Planned: `evals/` (real tasks given to a fresh agent before each release), `scripts/sync` (install or update
-`docs/conventions/` in a repository from a tag), and a TypeScript language file with its examples.
+Planned: a TypeScript language file with its examples.
 
 ## Checks
 
@@ -31,11 +31,21 @@ Python 3.10 or later, no dependency. A test skipped by the Java build (no Docker
 
 ## Install in a repository
 
-Until `scripts/sync` exists: copy `conventions/` to the repository's `docs/conventions/`, then follow
-*Install and update* in `conventions/README.md`.
+```sh
+python scripts/sync.py path/to/repository                  # install, or update to the latest tag
+python scripts/sync.py path/to/repository --version 0.3.1  # a given version
+python scripts/sync.py path/to/repository --check          # installed version, files changed in place (exit 1)
+```
+
+A first install copies the templates the repository lacks (`AGENTS.md`, `CLAUDE.md`, `docs/DEVIATIONS.md`,
+`docs/GLOSSARY.md`) and never overwrites a file; fill them as *Install and update* in `conventions/README.md` says.
+An update replaces `docs/conventions/` as a whole, writes the version into `AGENTS.md` and prints the `CHANGELOG.md`
+entries to apply. It refuses a copy changed in place (adaptations belong in `docs/DEVIATIONS.md` or `AGENTS.md`) and
+an older version; `--force` overrides both.
 
 ## Changing the conventions
 
 Follow *Evolving the conventions* in `conventions/README.md`. A change to an examples file starts in `examples/`:
 change the code and its tests, then quote it. Every change keeps every check above green and
-gets a `conventions/CHANGELOG.md` entry; a release is a git tag named after the version (`v0.3.0`).
+gets a `conventions/CHANGELOG.md` entry; a release is a git tag named after the version (`v0.3.0`), set once the
+real-task checks of `evals/` pass.

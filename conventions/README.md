@@ -1,6 +1,6 @@
 # Development conventions
 
-Version **0.3.1** · see `CHANGELOG.md`.
+Version **0.3.2** · see `CHANGELOG.md`.
 
 A shared core of conventions, identical in every repository that uses it, so that people and AI coding agents write
 code that fits the first time. These are project norms: they describe what the result must respect, whatever tools
@@ -87,5 +87,9 @@ Install in a repository:
    null checker and the formatter of the language file. List each one not set up yet in `docs/DEVIATIONS.md`, and
    fill the table *How the conventions are enforced here* of `AGENTS.md`.
 
-Update: replace `docs/conventions/` as a whole with the new version from the conventions' source repository, read
-`CHANGELOG.md`, and adjust `AGENTS.md` and `docs/`.
+The source repository's `scripts/sync.py` does step 1 and copies the templates of steps 2 and 3 that the repository
+lacks; filling them stays manual.
+
+Update: run `scripts/sync.py` again, or replace `docs/conventions/` as a whole with the new version, then read the
+new `CHANGELOG.md` entries and adjust `AGENTS.md` and `docs/`. Never edit `docs/conventions/` in place: adapt a rule in
+`docs/DEVIATIONS.md` or `AGENTS.md`.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.2 — 2026-12-14
+
+- README *Install and update*: the source repository's `scripts/sync.py` installs and updates `docs/conventions/`;
+  the installed copy is never edited in place, adaptations go to `docs/DEVIATIONS.md` or `AGENTS.md`.
+
 ## 0.3.1 — 2026-12-14
 
 - `languages/java-examples.md` quotes code that compiles and passes its tests (`examples/java` in the conventions
