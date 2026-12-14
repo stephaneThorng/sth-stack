@@ -1,0 +1,46 @@
+# Changelog
+
+## 0.3.0 — 2026-12-14
+
+- MUST now means non-negotiable: 26 rules stay MUST (24 in the core, JAVA-001 and JAVA-009), the other 63 become
+  SHOULD. README *Deviating from a rule* says what each strength needs to deviate: an ADR for a MUST, a line in
+  `docs/DEVIATIONS.md` ("not applicable" or the value used instead) for a SHOULD.
+- Thresholds are defaults a repository overrides in `AGENTS.md` (CODE-004 function length, TEST-010 coverage).
+- `AGENTS.md` template: a trivial change needs only `AGENTS.md`; the mandatory reading applies to new building blocks
+  and behavior changes.
+- `DEVIATIONS.md` template: sections *Rules adapted for this repository*, *To fix first*, *Other gaps*; read only the
+  lines about the files you change.
+- README *Evolving the conventions*: what triggers a new rule, versioning (patch, minor, major), real-task checks
+  before a release.
+- Without a CI, checks run locally: TEST-010 and JAVA-015 accept a local SonarQube server; CONS-017 runs the
+  vulnerability scan in the build. *Definition of done*: a gap noticed outside the task is reported in the final
+  answer, not fixed.
+- TEST-007: a test skipped for lack of environment has not passed. ARCH-005: interpreting external input stays in
+  the adapter. Inbound adapter tests go through the model framework's executor for tools.
+
+## 0.2.0 — 2026-12-13
+
+- The conventions are project norms only: every reference to personal skills is removed; process expectations are
+  stated on the result (TEST-005 test-first, CONS-010 the diff contains only what the task requires).
+- New rules: ARCH-010 (ADRs), CONS-011 to CONS-015 (third occurrence, migrate then delete, comments, change size,
+  glossary), PRAC-015 to PRAC-017 (illegal states, idempotence, root cause), TEST-008 and TEST-009 (behavior through
+  public interfaces, proof on the real artifact), JAVA-010 (formatter in the build).
+- Changed: CONS-005, CONS-009 and JAVA-007 (`shouldXxx`), PRAC-008, PRAC-010 (a test fake counts as a second
+  implementation), ARCH-002, ARCH-004 and PRAC-012 (*Checked by* states what tools really check), ARCH-009 (naming
+  rules), CONS-002 (read outputs `<Concept>Summary`), CONS-003 and the consistency intro (order of what to follow:
+  conventions, examples, existing code), PRAC-014 (what a capability is).
+- New core files: `code-design.md` (CODE-001 to CODE-007: composition over inheritance, flag parameters,
+  command-query separation, short functions, magic values, money, exceptions) and `operations.md` (OPER-001 to
+  OPER-004: timeouts and retries, bounded memory, caches, structured logs). Optional `llm.md` (LLMS-001 to LLMS-006).
+- More new rules: ARCH-011 (versioned HTTP APIs, Problem Details), ARCH-012 (migrations), CONS-016 (commits),
+  CONS-017 (pinned and scanned dependencies), PRAC-018 (parameterized queries, least privilege), TEST-010 (coverage
+  and static analysis), JAVA-011 to JAVA-015 (Lombok, `var`, `Optional.get`, unmodifiable collections, JaCoCo and
+  Sonar), and a *Default libraries* table in `languages/java.md`.
+- New: `languages/java-examples.md` (EX-01 to EX-10); templates `DEVIATIONS.md`, `GLOSSARY.md`, `ADR.md`;
+  `templates/CLAUDE.md` renamed `CLAUDE.md.template`; README section *Evolving the conventions*.
+- `AGENTS.md` template: *How to work* replaced by *Definition of done*; deviations move to `docs/DEVIATIONS.md`;
+  *Commands* gives a validation ladder.
+
+## 0.1.0 — 2026-12-13
+
+Initial core: 40 rules (ARCH-001…009, CONS-001…010, PRAC-001…014, TEST-001…007) and Java rules (JAVA-001…009).
