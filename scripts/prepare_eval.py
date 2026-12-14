@@ -17,7 +17,7 @@ from pathlib import Path
 
 import sync
 
-IGNORED = shutil.ignore_patterns("build", ".gradle", ".idea", "out", "*.class")
+IGNORED = shutil.ignore_patterns("build", ".gradle", ".idea", "out", "*.class", "node_modules", "coverage")
 TASK_SECTION = re.compile(r"^## Task\n(.*?)(?=^## |\Z)", re.MULTILINE | re.DOTALL)
 
 

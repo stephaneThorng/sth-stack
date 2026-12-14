@@ -11,11 +11,11 @@ tested and operated, so that a change fits the first time.
 | Folder | What it holds |
 |---|---|
 | `conventions/` | What is copied into each repository as `docs/conventions/`: the rules, the language files, the templates. Start with `conventions/README.md`. |
-| `examples/` | The examples of each language as code that compiles and passes its tests: `examples/java` for `java-examples.md`. Not copied into repositories. |
+| `examples/` | The examples of each language as code that compiles and passes its tests: `examples/java` for `java-examples.md`, `examples/typescript` for `typescript-examples.md`. Not copied into repositories. |
 | `evals/` | Real tasks given to a fresh agent before each release, with what the result must show. See `evals/README.md`. |
 | `scripts/` | `sync.py` installs or updates `docs/conventions/` in a repository; `lint.py` checks the conventions folder (rule format, identifiers, references, wording, size, version); `check_examples.py` checks that every line of an examples file exists in `examples/`; `prepare_eval.py` prepares a real-task check. |
 
-Planned: a TypeScript language file with its examples.
+Planned: real-task checks for TypeScript (`evals/typescript`).
 
 ## Checks
 
@@ -24,10 +24,11 @@ python scripts/lint.py                          # the source folder
 python scripts/lint.py path/to/docs/conventions # a copy installed in a repository
 python scripts/check_examples.py                # the examples files quote compiled code
 cd examples/java && ./gradlew build             # the Java examples compile and pass (Java 25, Docker running)
+cd examples/typescript && npm ci && npm run check  # the TypeScript examples (Node 26, Docker running)
 cd scripts && python -m unittest                # the scripts' own tests
 ```
 
-Python 3.10 or later, no dependency. A test skipped by the Java build (no Docker) has not passed.
+Python 3.10 or later, no dependency. A test skipped for lack of Docker has not passed.
 
 ## Install in a repository
 

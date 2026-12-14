@@ -1,6 +1,6 @@
 # Development conventions
 
-Version **0.3.2** · see `CHANGELOG.md`.
+Version **0.4.0** · see `CHANGELOG.md`.
 
 A shared core of conventions, identical in every repository that uses it, so that people and AI coding agents write
 code that fits the first time. These are project norms: they describe what the result must respect, whatever tools
@@ -20,6 +20,8 @@ plus `docs/DEVIATIONS.md`, `docs/GLOSSARY.md` and `docs/adr/`.
 | `llm.md` | Optional: prompts, tools and model output in applications that use a language model (LLMS-nnn) |
 | `languages/java.md` | Concrete Java rules and default libraries (JAVA-nnn) |
 | `languages/java-examples.md` | Java code for each building block (EX-01 to EX-10) |
+| `languages/typescript.md` | Concrete TypeScript rules and default libraries (TSCR-nnn) |
+| `languages/typescript-examples.md` | TypeScript code for each building block (EX-01 to EX-10, same blocks as Java) |
 | `templates/` | `AGENTS.md`, `CLAUDE.md.template`, `DEVIATIONS.md`, `GLOSSARY.md`, `ADR.md` for a repository |
 
 ## When to read which file
@@ -43,7 +45,7 @@ and the conventions, not a listed gap.
 
 Never edit the files of this folder inside a repository. What a deviation needs depends on the rule's strength:
 
-| | **MUST** (26 rules: non-negotiable) | **SHOULD** (the default) |
+| | **MUST** (24 rules in the core, plus the language file's: non-negotiable) | **SHOULD** (the default) |
 |---|---|---|
 | Lasting, for the whole repository | An ADR (ARCH-010), then a line in `docs/DEVIATIONS.md` | A line in `docs/DEVIATIONS.md`: "not applicable", or the value the repository uses instead |
 | In a single change | Not allowed without an ADR | Justified in the change, with the rule's identifier |
@@ -54,8 +56,8 @@ Thresholds written in a rule (function length, coverage) are defaults: a reposit
 
 Every rule has a stable identifier: a four-letter prefix and a number (`ARCH-003`). Prefixes: ARCH architecture,
 CONS consistency, CODE code design, PRAC good practices, OPER operations, TEST testing, LLMS language models, and one
-per language (JAVA). Cite the identifier in reviews, deviations and ADRs. Each rule states its strength (**MUST** or
-**SHOULD**), why it exists, and what checks it.
+per language (JAVA for Java, TSCR for TypeScript). Cite the identifier in reviews, deviations and ADRs. Each rule
+states its strength (**MUST** or **SHOULD**), why it exists, and what checks it.
 
 ## Evolving the conventions
 

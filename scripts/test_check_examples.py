@@ -50,6 +50,15 @@ class CheckExamplesTest(unittest.TestCase):
         self.assertEqual(["languages/java-examples.md:5: not in examples/java: public record OrderId(String value) {"],
                          errors)
 
+    def test_ignores_installed_dependencies_and_build_output(self) -> None:
+        self.doc.write_text(DOC.replace("UUID value", "String value"), encoding="utf-8")
+        for folder in ("node_modules/some-library", "build/generated"):
+            copy = self.root / "examples/java" / folder / "OrderId.ts"
+            copy.parent.mkdir(parents=True)
+            copy.write_text("public record OrderId(String value) {", encoding="utf-8")
+
+        self.assertEqual(1, len(check_examples.check(self.root)))
+
     def test_reports_an_examples_file_without_compiled_code(self) -> None:
         (self.root / "conventions/languages/kotlin-examples.md").write_text(DOC, encoding="utf-8")
 

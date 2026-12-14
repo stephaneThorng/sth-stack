@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0 — 2026-12-14
+
+- New `languages/typescript.md` (TSCR-001 to TSCR-016, three of them MUST: strict compiler without `any`, every
+  promise awaited or returned, time from an injected clock with `Temporal`) and its default libraries.
+- New `languages/typescript-examples.md`: EX-01 to EX-10 with the same building blocks as Java, quoting code that
+  passes its check (`examples/typescript` in the conventions source repository).
+- README: the MUST count covers the core only (24 rules), plus the rules of the language file in use.
+
 ## 0.3.2 — 2026-12-14
 
 - README *Install and update*: the source repository's `scripts/sync.py` installs and updates `docs/conventions/`;

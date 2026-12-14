@@ -13,7 +13,7 @@ CORE_PREFIXES = {"ARCH", "CONS", "CODE", "PRAC", "OPER", "TEST", "LLMS"}
 TECHNOLOGY_NAMES = [
     "Java", "Kotlin", "TypeScript", "Python", "Javalin", "Spring", "jOOQ", "LangChain", "LangChain4j", "Gradle",
     "Maven", "NullAway", "ArchUnit", "Postgres", "PostgreSQL", "Testcontainers", "Resilience4j", "Caffeine", "JaCoCo",
-    "npm", "Node",
+    "npm", "Node", "Fastify", "Kysely", "Vitest", "Prettier", "ESLint", "Temporal",
 ]
 MAX_LINE_LENGTH = 120
 SIZE_LIMITS = {"core": 150, "language": 170, "examples": 450, "README.md": 150, "templates/AGENTS.md": 200}
@@ -63,7 +63,7 @@ def check(root: Path) -> list[str]:
             else:
                 rules[rule] = where
             errors.extend(check_rule_body(where, rule, kind, lines, number))
-            if number < len(lines) and (strength := STRENGTH.match(lines[number])):
+            if kind == "core" and number < len(lines) and (strength := STRENGTH.match(lines[number])):
                 strengths[rule] = strength.group(1)
 
     for relative, lines in files.items():
@@ -129,7 +129,7 @@ def check_readme(files: dict[str, list[str]], strengths: dict[str, str]) -> list
     announced = re.search(r"\*\*MUST\*\* \((\d+) rules", readme)
     found = sum(1 for strength in strengths.values() if strength == "MUST")
     if announced and int(announced.group(1)) != found:
-        errors.append(f"README.md: README announces {announced.group(1)} MUST rules, found {found}")
+        errors.append(f"README.md: README announces {announced.group(1)} MUST rules in the core, found {found}")
     return errors
 
 

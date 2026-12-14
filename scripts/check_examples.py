@@ -10,6 +10,7 @@ import sys
 from pathlib import Path
 
 SOURCE_SUFFIXES = {".java", ".kt", ".ts", ".tsx", ".py"}
+IGNORED_FOLDERS = {"build", "node_modules", ".gradle", "dist", "coverage"}
 
 
 def check(root: Path) -> list[str]:
@@ -32,7 +33,7 @@ def source_lines(folder: Path) -> set[str]:
     return {
         line.strip()
         for path in folder.rglob("*")
-        if path.is_file() and path.suffix in SOURCE_SUFFIXES and "build" not in path.relative_to(folder).parts
+        if path.is_file() and path.suffix in SOURCE_SUFFIXES and not IGNORED_FOLDERS & set(path.relative_to(folder).parts)
         for line in path.read_text(encoding="utf-8").splitlines()
     }
 

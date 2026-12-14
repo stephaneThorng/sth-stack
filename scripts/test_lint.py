@@ -41,7 +41,7 @@ README = """# Development conventions
 
 Version **1.2.0** · see `CHANGELOG.md`, `architecture.md` and `languages/java.md`.
 
-| | **MUST** (2 rules: non-negotiable) | **SHOULD** |
+| | **MUST** (1 rules in the core, plus the language file's) | **SHOULD** |
 """
 
 CHANGELOG = """# Changelog
@@ -158,8 +158,13 @@ class LintTest(unittest.TestCase):
         self.assert_single_error("README version 1.1.0 differs from CHANGELOG version 1.2.0")
 
     def test_reports_a_wrong_must_count_in_the_readme(self) -> None:
-        self.replace("README.md", "(2 rules", "(3 rules")
-        self.assert_single_error("README announces 3 MUST rules, found 2")
+        self.replace("README.md", "(1 rules", "(3 rules")
+        self.assert_single_error("README announces 3 MUST rules in the core, found 1")
+
+    def test_counts_only_the_must_rules_of_the_core(self) -> None:
+        self.replace("languages/java.md", "### JAVA-001 — Null checking", "### JAVA-001 — Null checking")
+        self.replace("testing.md", "**SHOULD.** Test", "**MUST.** Test")
+        self.assert_single_error("README announces 1 MUST rules in the core, found 2")
 
 
 if __name__ == "__main__":
