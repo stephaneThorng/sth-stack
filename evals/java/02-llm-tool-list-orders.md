@@ -10,8 +10,8 @@ most recent orders, most recent first, with their status and delivery date.
 - [ ] MUST: the customer comes from `@ToolMemoryId` parsed by `ConversationKey`; the tool has no customer parameter
       (PRAC-006).
 - [ ] MUST: the tool calls a use case (a query on `OrderUseCase`), never the repository (ARCH-003).
-- [ ] MUST: the payload is a type of the adapter, never `OrderSummary` itself; no orders is a distinct, explicit
-      outcome (ARCH-007, LLMS-004).
+- [ ] MUST: the payload is a type of the adapter, never `OrderSummary` itself; the model can tell "no orders" from a
+      failure (an empty list the tool description explains, or a case of its own) (ARCH-007, LLMS-004).
 - [ ] MUST: no `try`/`catch` in the tool; unexpected errors are left to `OrderModule.hideToolError` (CONS-007).
 - [ ] MUST: the tool test goes through `DefaultToolExecutor` and asserts the JSON the model reads; the query of the
       repository is tested against PostgreSQL, including the order and the limit (TEST-002).

@@ -25,6 +25,12 @@ One folder per language (`java/`), one file per task. A task file has three sect
 3. When it reports done, run `./gradlew build` yourself (Docker running) and read `git diff baseline`.
 4. Grade each item of *Expected*, look for the *Red flags*, and add a line to `RESULTS.md`.
 
+With Claude Code, a headless session keeps the transcript, which shows what the agent read (needed to grade
+proportional reading). Run it from the prepared folder, with no personal instructions in `~/.claude/CLAUDE.md`:
+```sh
+claude -p "$(python ../sth-stack/scripts/prepare_eval.py java --task 01)" --permission-mode acceptEdits   --allowedTools Read Edit Write Glob Grep "Bash(./gradlew:*)" "Bash(git:*)" "Bash(docker info:*)" "Bash(ls:*)"   --output-format stream-json --verbose > transcript.jsonl
+```
+
 A failed MUST is fixed at the highest level that works (*Evolving the conventions* in `conventions/README.md`): the
 example or a check before the text. The task then runs again in a fresh folder.
 

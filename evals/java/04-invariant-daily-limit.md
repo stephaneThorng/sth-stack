@@ -24,3 +24,5 @@ is rejected with its own reason. Replaying an already placed order still answers
 - Counting outside the transaction, or after inserting.
 - A lock on the stock only: two orders of different products by the same customer are not serialized.
 - The limit checked in the repository with SQL as the only rule.
+- "Today" read from the clock twice for one decision (once for the count, once in the policy): around midnight the
+  count and the decision disagree.
