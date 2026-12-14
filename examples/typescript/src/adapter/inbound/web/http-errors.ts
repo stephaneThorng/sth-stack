@@ -6,7 +6,7 @@ import type { ProblemDetail } from './dto/problem-detail.js';
 
 const PROBLEM_TYPES = 'https://example.com/problems/';
 
-/** The single error mapping of the HTTP boundary (CONS-007), in the Problem Details format (ARCH-011). */
+/** The single error mapping of the HTTP boundary (CONS-005), in the Problem Details format (ARCH-008). */
 export function registerHttpErrors(app: FastifyInstance): void {
   app.setErrorHandler((error: FastifyError, request, reply) => {
     if (error instanceof InvalidRequestError || error instanceof InvalidValueError) {

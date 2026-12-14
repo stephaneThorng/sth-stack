@@ -2,16 +2,23 @@
 
 ## 0.5.0 — 2026-12-14
 
-The core assumes no language and no architecture, and no rule requires installing a tool. Structural change:
-update the references in `AGENTS.md` and `docs/DEVIATIONS.md` with the mapping below.
+The core assumes no language and no architecture, and no rule requires installing a tool. Structural change: update
+the references in `AGENTS.md` and `docs/DEVIATIONS.md` with the mapping below.
 
-- Hexagonal architecture moves to the optional `architectures/hexagonal.md`, chosen in `AGENTS.md`:
-  ARCH-001 → HEXA-001, ARCH-003 → HEXA-002, ARCH-004 → HEXA-003, CONS-001 → HEXA-004, CONS-002 → HEXA-005.
-  The old numbers are retired.
-- New ARCH-013: the repository declares its architecture in `AGENTS.md`; an existing structure wins.
-- Reworded without hexagon terms, same meaning elsewhere: ARCH-002, ARCH-005 to ARCH-008, PRAC-004, PRAC-009,
-  PRAC-010, PRAC-014, TEST-001, TEST-008, TEST-010, LLMS-001, LLMS-004, OPER-001, OPER-003, CONS-003, CONS-006,
-  CONS-008. ARCH-009 becomes SHOULD: dependency rules are checked by the repository's tool when it has one.
+| Before | After | | Before | After |
+|---|---|---|---|---|
+| ARCH-001 | HEXA-001 | | CONS-001 | HEXA-004 |
+| ARCH-002 | ARCH-001 | | CONS-002 | HEXA-005 |
+| ARCH-003 | HEXA-002 | | CONS-003 to CONS-017 | CONS-001 to CONS-015 (number minus 2) |
+| ARCH-004 | HEXA-003 | | ARCH-005 to ARCH-012 | ARCH-002 to ARCH-009 (number minus 3) |
+| | | | (new) | ARCH-010 |
+
+- Hexagonal architecture moves to the optional `architectures/hexagonal.md`, chosen in `AGENTS.md` (HEXA-001 to
+  HEXA-005: layers, dependencies between adapters, names by role).
+- New ARCH-010: the repository declares its architecture in `AGENTS.md`; an existing structure wins.
+- Reworded without hexagon terms, same meaning: ARCH-001 to ARCH-005, PRAC-004, PRAC-009, PRAC-010, PRAC-014,
+  TEST-001, TEST-008, TEST-010, LLMS-001, LLMS-004, OPER-001, OPER-003, CONS-001, CONS-004, CONS-006. ARCH-006
+  becomes SHOULD: dependency rules are checked by the repository's tool when it has one.
 - No language syntax in the core: the code examples of CODE-001 and PRAC-006 are neutral.
 - New *Tools* section in `README.md`: a tool named by *Checked by* is used when the repository has it, otherwise the
   rule is checked in review. JAVA-001 and TSCR-001 keep their MUST on the code, not on the checker.

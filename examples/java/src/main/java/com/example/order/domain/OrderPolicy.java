@@ -5,7 +5,7 @@ import java.time.LocalDate;
 import java.util.List;
 import org.jspecify.annotations.NullMarked;
 
-/** Decides whether an order can be placed. Pure: everything it needs comes in, today included (ARCH-005). */
+/** Decides whether an order can be placed. Pure: everything it needs comes in, today included (ARCH-002). */
 @NullMarked
 public final class OrderPolicy {
 

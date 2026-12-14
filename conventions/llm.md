@@ -5,10 +5,10 @@ tool or the agent. The other files of the core still apply: the model is one mor
 
 ### LLMS-001 — The model is reached through an interface the application owns
 **SHOULD.** The application talks to the model through an interface it owns. The provider's library appears only in
-the code that implements that interface and in the composition place (ARCH-008). Tools called by the model are entry
+the code that implements that interface and in the composition place (ARCH-005). Tools called by the model are entry
 points, like HTTP routes: they call business operations, never storage directly.
 *Why:* the provider, the model or the prompt technique can change without touching business code.
-*Checked by:* the repository's dependency check if it has one (ARCH-009), review.
+*Checked by:* the repository's dependency check if it has one (ARCH-006), review.
 
 ### LLMS-002 — Prompts are code: versioned, reviewed and tested
 **SHOULD.** System prompts and tool descriptions live in the source, change through reviewed changes, and have a test
@@ -25,7 +25,7 @@ or rendered unescaped.
 
 ### LLMS-004 — Tool results are compact payloads with distinct outcomes
 **SHOULD.** A tool returns a payload type of its own with only the fields the model needs, with bounded lists, and
-one distinct case per expected outcome (found, not found, invalid input), never a business object (ARCH-007).
+one distinct case per expected outcome (found, not found, invalid input), never a business object (ARCH-004).
 *Why:* every field costs tokens and attention; an ambiguous result makes the model guess.
 *Checked by:* review.
 

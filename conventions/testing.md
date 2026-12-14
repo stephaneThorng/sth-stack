@@ -8,7 +8,7 @@ Read before writing a test.
 | Business operations (orchestration) | Unit test | Hand-written fakes of the outside systems' interfaces |
 | Entry points (HTTP, consumers, tools) | Test through the entry point (real HTTP call; tool call through the model library) | Hand-written fake of the business operation |
 | Code that reaches an outside system | Integration test against the real technology (database in a container) | None |
-| Whole repository | The dependency check, if the repository has one (ARCH-009) | Not applicable |
+| Whole repository | The dependency check, if the repository has one (ARCH-006) | Not applicable |
 
 ### TEST-001 — Business rules: unit tests without mocks. Outside systems: hand-written fakes
 **SHOULD.** Tests of business rules use real objects only. Tests of a business operation replace the outside systems
@@ -23,8 +23,8 @@ route is tested by sending a real request to the running application.
 *Why:* query syntax, constraints and serialization only fail for real.
 *Checked by:* review.
 
-### TEST-003 — One architecture test (see ARCH-009)
-**SHOULD.** The repository contains the architecture test of ARCH-009 and it runs with the build.
+### TEST-003 — One architecture test (see ARCH-006)
+**SHOULD.** The repository contains the architecture test of ARCH-006 and it runs with the build.
 *Why:* it is the only test that protects the structure itself.
 *Checked by:* build.
 

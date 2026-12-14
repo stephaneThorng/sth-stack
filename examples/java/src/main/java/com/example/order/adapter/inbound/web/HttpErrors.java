@@ -7,7 +7,7 @@ import io.javalin.http.HttpStatus;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
-/** The single error mapping of the HTTP boundary (CONS-007), in the Problem Details format (ARCH-011). */
+/** The single error mapping of the HTTP boundary (CONS-005), in the Problem Details format (ARCH-008). */
 @NullMarked
 public final class HttpErrors {
 

@@ -1,6 +1,6 @@
 # Glossary
 
-The domain vocabulary of this repository (CONS-015). Code uses these terms and no synonym. Add a term in the same
+The domain vocabulary of this repository (CONS-013). Code uses these terms and no synonym. Add a term in the same
 change that introduces the concept.
 
 | Term | Meaning | In the code |

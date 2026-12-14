@@ -12,12 +12,12 @@ const OUTBOUND = '^src/adapter/outbound/';
 
 const rules: IForbiddenRuleType[] = [
   {
-    name: 'ARCH-002 domain depends only on the language',
+    name: 'ARCH-001 domain depends only on the language',
     from: { path: DOMAIN },
     to: { pathNot: DOMAIN },
   },
   {
-    name: 'ARCH-002 application depends only on the domain and itself',
+    name: 'ARCH-001 application depends only on the domain and itself',
     from: { path: APPLICATION },
     to: { pathNot: [APPLICATION, DOMAIN] },
   },

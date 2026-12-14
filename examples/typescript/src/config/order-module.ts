@@ -12,7 +12,7 @@ import type { OrderUseCase } from '../application/usecase/order-use-case.js';
 import type { Clock } from '../domain/clock.js';
 import { OrderPolicy } from '../domain/order-policy.js';
 
-/** The only place that knows the concrete classes (ARCH-008). Configuration arrives already parsed (CONS-008). */
+/** The only place that knows the concrete classes (ARCH-005). Configuration arrives already parsed (CONS-006). */
 export class OrderModule {
   readonly #orders: OrderUseCase;
   readonly #logger: FastifyBaseLogger;
@@ -46,7 +46,7 @@ export class OrderModule {
   }
 }
 
-/** The single error mapping of the tool boundary (CONS-007): the model reads a neutral text, the log the cause. */
+/** The single error mapping of the tool boundary (CONS-005): the model reads a neutral text, the log the cause. */
 export function hideToolErrors<TOOLS extends ToolSet>(tools: TOOLS, logger: Pick<FastifyBaseLogger, 'error'>): TOOLS {
   const hidden = Object.entries(tools).map(([name, each]) => {
     const execute = each.execute;

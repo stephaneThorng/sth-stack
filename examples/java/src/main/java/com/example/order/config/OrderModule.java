@@ -19,7 +19,7 @@ import org.jspecify.annotations.NullMarked;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/** The only place that knows the concrete classes (ARCH-008). Configuration arrives already parsed (CONS-008). */
+/** The only place that knows the concrete classes (ARCH-005). Configuration arrives already parsed (CONS-006). */
 @NullMarked
 public final class OrderModule {
 
@@ -57,7 +57,7 @@ public final class OrderModule {
         return List.of(new OrderTools(orders));
     }
 
-    /** The single error mapping of the tool boundary (CONS-007): the model reads a neutral text, the log the cause. */
+    /** The single error mapping of the tool boundary (CONS-005): the model reads a neutral text, the log the cause. */
     public static ToolErrorHandlerResult hideToolError(Throwable error, ToolErrorContext context) {
         String tool = context.toolExecutionRequest().name();
         LOGGER.error("Tool {} failed", tool, error);

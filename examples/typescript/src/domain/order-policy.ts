@@ -5,7 +5,7 @@ import type { StockSnapshot } from './stock-snapshot.js';
 
 const DELIVERY_DAYS = 2;
 
-/** Decides whether an order can be placed. Pure: everything it needs comes in, today included (ARCH-005). */
+/** Decides whether an order can be placed. Pure: everything it needs comes in, today included (ARCH-002). */
 export class OrderPolicy {
   readonly #clock: Clock;
 

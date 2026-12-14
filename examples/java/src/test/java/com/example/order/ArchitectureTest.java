@@ -26,13 +26,13 @@ class ArchitectureTest {
     static final ArchRule domainOnlyDependsOnTheJdk = classes()
             .that().resideInAPackage(DOMAIN)
             .should().onlyDependOnClassesThat().resideInAnyPackage(DOMAIN, "java..", "org.jspecify..")
-            .because("ARCH-002: business rules use no framework and do no I/O");
+            .because("ARCH-001: business rules use no framework and do no I/O");
 
     @ArchTest
     static final ArchRule applicationOnlyDependsOnTheDomain = classes()
             .that().resideInAPackage(APPLICATION)
             .should().onlyDependOnClassesThat().resideInAnyPackage(APPLICATION, DOMAIN, "java..", "org.jspecify..")
-            .because("ARCH-002: the application knows the domain and its own ports, nothing technical");
+            .because("ARCH-001: the application knows the domain and its own ports, nothing technical");
 
     @ArchTest
     static final ArchRule inboundAdaptersOnlyCallUseCases = noClasses()

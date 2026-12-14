@@ -26,7 +26,7 @@ find(customerId: CustomerId, orderId: OrderId): Promise<OrderSummary | undefined
 ### TSCR-003 — Identifiers are branded types, created only by their parse functions
 **SHOULD.** An identifier is `Brand<string, 'OrderId'>`, produced by `parseOrderId` (trusted input, throws),
 `tryParseOrderId` (untrusted input, returns `undefined`) or `newOrderId`. A cast to a brand appears only there.
-*Implements:* CONS-006, PRAC-015
+*Implements:* CONS-004, PRAC-015
 *Why:* an `OrderId` cannot be passed where a `CustomerId` is expected, and every value went through validation.
 *Checked by:* build, review (casts).
 
@@ -41,7 +41,7 @@ the collections it receives.
 ### TSCR-005 — Closed outcomes are discriminated unions on `kind`, consumed by a `switch` without `default`
 **SHOULD.** Model a closed set of outcomes as a union of object types with a literal `kind`, and consume it with a
 `switch (result.kind)` that has one `case` per member and no `default`.
-*Implements:* PRAC-012, CONS-007
+*Implements:* PRAC-012, CONS-005
 *Why:* adding a member breaks every `switch` that does not handle it.
 *Checked by:* build (`@typescript-eslint/switch-exhaustiveness-check` with `allowDefaultCaseForExhaustiveSwitch:
 false`).
@@ -55,7 +55,7 @@ type PlaceOrderResult =
 ### TSCR-006 — External data is parsed by a schema at the boundary; unknown fields are dropped
 **SHOULD.** A request body, a message, a configuration file or a third-party response is `unknown` until a schema
 (zod) parses it, in the adapter. The schema strips unknown fields; the parsed value is then mapped to domain types.
-*Implements:* PRAC-004, PRAC-015, ARCH-007
+*Implements:* PRAC-004, PRAC-015, ARCH-004
 *Why:* past the boundary every value has the type it claims, and a forged field is never read.
 *Checked by:* review.
 
@@ -77,7 +77,7 @@ database driver returns a date column as text, never as a `Date` at midnight in 
 ### TSCR-009 — Errors are `Error` subclasses with a `name`; a rethrown error keeps its `cause`
 **SHOULD.** Throw only instances of `Error` subclasses that set `name`; an expected outcome is a result (TSCR-005),
 never thrown. An error that replaces another passes it as `{ cause }`.
-*Implements:* CONS-007, CODE-007
+*Implements:* CONS-005, CODE-007
 *Why:* the error mapping recognizes errors by class, and the log keeps the original stack.
 *Checked by:* build (`only-throw-error`, `preserve-caught-error`), review.
 
@@ -85,42 +85,42 @@ never thrown. An error that replaces another passes it as `{ cause }`.
 **SHOULD.** Services and adapters are classes that receive their dependencies in the constructor and keep them in
 `readonly #private` fields. A module holds no mutable variable or collection: per-request data lives on the request
 (framework decorators) or in `AsyncLocalStorage`, per-application data in an object built by the composition root.
-*Implements:* ARCH-008, PRAC-002
+*Implements:* ARCH-005, PRAC-002
 *Why:* explicit dependencies, nothing shared by accident between requests or tests.
 *Checked by:* review.
 
 ### TSCR-011 — Erasable syntax only: no `enum`, no `namespace`, no parameter properties
 **SHOULD.** `erasableSyntaxOnly` is on. A closed set of values is a union of string literals; a constructor assigns
 its fields explicitly.
-*Implements:* CONS-004
+*Implements:* CONS-002
 *Why:* the code is JavaScript plus types, which Node can run by stripping the types.
 *Checked by:* build.
 
 ### TSCR-012 — ES modules, named exports, `import type` for types
 **SHOULD.** `"type": "module"`, `verbatimModuleSyntax`, relative imports with their `.js` extension. Export by name;
 no default export (except where a tool requires one, as configuration files), no barrel file re-exporting a folder.
-*Implements:* CONS-004
+*Implements:* CONS-002
 *Why:* one import style, a name that is the same everywhere, and imports that show the real dependency.
 *Checked by:* build (`verbatimModuleSyntax`, `consistent-type-imports`), review (default exports, barrels).
 
 ### TSCR-013 — Formatting and lint run in one check script
 **SHOULD.** Prettier formats the code; `npm run check` runs the compiler, the lint, `prettier --check` and the
 tests, and is the command that declares a change done.
-*Implements:* CONS-004, CONS-010, TEST-007
+*Implements:* CONS-002, CONS-008, TEST-007
 *Why:* one command settles style and correctness; nobody reviews formatting.
 *Checked by:* build.
 
 ### TSCR-014 — Exact versions, a committed lockfile, install scripts reviewed
 **SHOULD.** Dependencies are saved with exact versions (`--save-exact`), `package-lock.json` is committed, and an
 install script runs only after it has been reviewed and approved (npm blocks them by default).
-*Implements:* CONS-017
+*Implements:* CONS-015
 *Why:* the same code installs everywhere, and a dependency cannot run code at install time unseen.
 *Checked by:* review, `npm audit`.
 
 ### TSCR-015 — The architecture test applies its rules, and was seen failing once
 **SHOULD.** The architecture test runs dependency-cruiser from the test suite with `validate: true` (without it the
 rules are not applied and the test always passes). When it is written, one forbidden import is added to see it fail.
-*Implements:* ARCH-009, TEST-003, TEST-005
+*Implements:* ARCH-006, TEST-003, TEST-005
 *Why:* a test that cannot fail checks nothing.
 *Checked by:* build.
 
@@ -135,7 +135,7 @@ code must pass.
 ## Default libraries
 
 When the repository has no library yet for a concern, use these. An existing choice wins, and there is one library
-per concern (CONS-004).
+per concern (CONS-002).
 
 | Concern | Default | For |
 |---|---|---|
@@ -145,8 +145,8 @@ per concern (CONS-004).
 | Dates | `Temporal`, built into Node 26 | TSCR-008 |
 | Tests, coverage | Vitest, `@vitest/coverage-v8`; SonarQube (organization server or local container) | TEST-001, TEST-010 |
 | Integration tests | Testcontainers | TEST-002 |
-| Architecture test | dependency-cruiser, run from the test suite | ARCH-009 |
-| Vulnerability scan | `npm audit` | CONS-017 |
+| Architecture test | dependency-cruiser, run from the test suite | ARCH-006 |
+| Vulnerability scan | `npm audit` | CONS-015 |
 | Timeout, retry, circuit breaker | cockatiel | OPER-001, LLMS-005 |
 | In-process cache | lru-cache (`max` and `ttl` always set) | OPER-002, OPER-003 |
 | Structured logs, correlation | pino (the logger of Fastify), with `AsyncLocalStorage` for the correlation id | OPER-004 |

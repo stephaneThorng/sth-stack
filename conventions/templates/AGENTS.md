@@ -18,7 +18,7 @@ creating a building block or changing a behavior, read:
 
 ## Definition of done
 - Every behavior change comes with its tests, written first (TEST-005).
-- The diff contains only what the task requires (CONS-010). A gap you notice outside the task (rule identifier,
+- The diff contains only what the task requires (CONS-008). A gap you notice outside the task (rule identifier,
   file) is reported in your final answer, not fixed: the user decides whether to fix it or list it in
   `docs/DEVIATIONS.md`.
 - The full build command below is green (TEST-007); a change visible from outside was exercised for real (TEST-009).
@@ -33,7 +33,7 @@ creating a building block or changing a behavior, read:
      local values live. -->
 
 ## Architecture
-<!-- ARCH-013. Either: "Follow `docs/conventions/architectures/hexagonal.md`." Or the repository's own, in a few lines:
+<!-- ARCH-010. Either: "Follow `docs/conventions/architectures/hexagonal.md`." Or the repository's own, in a few lines:
      its layers or modules, what may depend on what, where business rules, entry points, outside-system code and the
      composition place live. In an existing code base, describe the structure already there. -->
 

@@ -50,14 +50,14 @@ Never edit the files of this folder inside a repository. What a deviation needs 
 
 | | **MUST** (non-negotiable) | **SHOULD** (the default) |
 |---|---|---|
-| Lasting, for the whole repository | An ADR (ARCH-010), then a line in `docs/DEVIATIONS.md` | A line in `docs/DEVIATIONS.md`: "not applicable", or the value the repository uses instead |
+| Lasting, for the whole repository | An ADR (ARCH-007), then a line in `docs/DEVIATIONS.md` | A line in `docs/DEVIATIONS.md`: "not applicable", or the value the repository uses instead |
 | In a single change | Not allowed without an ADR | Justified in the change, with the rule's identifier |
 
 Thresholds written in a rule (function length, coverage) are defaults: a repository sets its own in `AGENTS.md`.
 
 ## Rule identifiers
 
-Every rule has a stable identifier: a four-letter prefix and a number (`ARCH-005`). Prefixes: ARCH architecture,
+Every rule has a stable identifier: a four-letter prefix and a number (`ARCH-002`). Prefixes: ARCH architecture,
 CONS consistency, CODE code design, PRAC good practices, OPER operations, TEST testing, LLMS language models, and one
 per language (JAVA for Java, TSCR for TypeScript). Cite the identifier in reviews, deviations and ADRs. Each rule
 states its strength (**MUST** or **SHOULD**), why it exists, and what checks it. HEXA marks the optional hexagonal
@@ -77,8 +77,8 @@ When the same mistake comes back, fix it at the highest level that works, in thi
 3. **Documentation**: a rule in this folder or a line in `AGENTS.md`, only when nothing above can express it.
 
 A new rule starts from a signal: the same review comment made twice, or a mistake an agent repeats. A rule that a
-tool can check is added to the tool, and its text here stays short. Rule identifiers are never renumbered; a removed
-rule leaves its number unused.
+tool can check is added to the tool, and its text here stays short. Rule identifiers change only in a structural
+release, whose `CHANGELOG.md` entry gives the mapping from the old ones.
 
 Each change gets a `CHANGELOG.md` entry and a version: patch for wording and examples, minor for a new rule or a
 stricter rule (a new MUST included), major for a change of structure (files, identifiers, the meaning of MUST and
@@ -95,7 +95,7 @@ Install in a repository:
    If it already has one, add the line `@AGENTS.md` to it.
 3. Copy `templates/DEVIATIONS.md` and `templates/GLOSSARY.md` to `docs/`, and create `docs/adr/` from
    `templates/ADR.md`. Fill them from the actual code.
-4. Fill the *Architecture* section of `AGENTS.md` (ARCH-013), and the table *How the conventions are enforced
+4. Fill the *Architecture* section of `AGENTS.md` (ARCH-010), and the table *How the conventions are enforced
    here* with the tools the repository already has. Adding a tool is optional, decided by the repository.
 
 The source repository's `scripts/sync.py` does step 1 and copies the templates of steps 2 and 3 that the repository

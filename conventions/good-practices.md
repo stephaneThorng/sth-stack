@@ -59,7 +59,7 @@ negative) is protected by a database lock or constraint, inside the transaction,
 
 ### PRAC-009 — A cache wraps the interface it caches
 **SHOULD.** Cache by wrapping the interface of the code that reaches an outside system in another implementation of
-the same interface, wired in the composition place (ARCH-008). Never cache inside an entry point or business code.
+the same interface, wired in the composition place (ARCH-005). Never cache inside an entry point or business code.
 *Why:* caching stays optional, testable and invisible to the business code.
 *Checked by:* review.
 
@@ -98,7 +98,7 @@ I/O. Composition of small functions beats a long method with intermediate mutati
   one interface for the whole application.
 - **D**: business code depends on interfaces it owns; the code that reaches outside systems implements them.
 *Why:* these are the properties that keep the code cheap to change.
-*Checked by:* review, the repository's dependency check for D (ARCH-009).
+*Checked by:* review, the repository's dependency check for D (ARCH-006).
 
 ### PRAC-015 — Make illegal states unrepresentable; parse external data at the boundary
 **SHOULD.** Design types so that an invalid combination cannot be built: a closed hierarchy instead of a status field

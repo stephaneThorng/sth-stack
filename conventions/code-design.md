@@ -27,7 +27,7 @@ lockStock(lines)  /  readStock(lines)   ✔
 
 ### CODE-003 — A method changes state or answers a question, not both
 **SHOULD.** A query returns information and changes nothing. A command changes state and returns at most its own
-outcome (the typed result of CONS-007, the identifier it created).
+outcome (the typed result of CONS-005, the identifier it created).
 *Why:* reading never surprises with a side effect, and a command's effect is visible at its call site.
 *Checked by:* review.
 
@@ -53,6 +53,6 @@ Never a floating-point type. Rounding happens in one stated place, with a stated
 ### CODE-007 — An exception is never swallowed
 **MUST.** A caught exception is either turned into an expected result, or rethrown wrapped with context and its
 cause. Catching the most general exception type is allowed only in the single error mapping of an inbound boundary
-(CONS-007). An empty `catch`, or one that only logs and goes on, is a bug.
+(CONS-005). An empty `catch`, or one that only logs and goes on, is a bug.
 *Why:* a lost exception turns a clear failure into wrong data, later and elsewhere.
 *Checked by:* review.

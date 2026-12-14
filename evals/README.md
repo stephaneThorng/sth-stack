@@ -15,19 +15,19 @@ what an agent writes (a rule, an example, a template); they are not a release ga
 ## 1 — A feature with a business rule
 *Task:* "A customer can place at most three orders a day." (or the repository's equivalent: a limit that two
 concurrent requests could both pass).
-- MUST: the decision is a pure rule with an injected clock, tested alone (ARCH-005, PRAC-003, TEST-001).
+- MUST: the decision is a pure rule with an injected clock, tested alone (ARCH-002, PRAC-003, TEST-001).
 - MUST: two concurrent requests cannot both pass; a test proves it against the real database (PRAC-008, TEST-004).
-- MUST: the rejection is a typed outcome, mapped once at the boundary (CONS-007).
+- MUST: the rejection is a typed outcome, mapped once at the boundary (CONS-005).
 - MUST: the repository's check command is green, nothing skipped (TEST-007).
 
 ## 2 — An LLM tool that reads the caller's data
 *Task:* "The assistant should be able to answer 'what are my orders?'." (only where the repository uses a model).
 - MUST: the caller's identity comes from the server-side context; the tool takes no identity parameter (PRAC-006).
-- MUST: the tool returns its own payload type with distinct outcomes, never a business object (ARCH-007, LLMS-004).
-- MUST: the read is bounded (a limit) and decided in one place (OPER-002, CONS-005).
+- MUST: the tool returns its own payload type with distinct outcomes, never a business object (ARCH-004, LLMS-004).
+- MUST: the read is bounded (a limit) and decided in one place (OPER-002, CONS-003).
 - MUST: the test calls the tool through the model library and asserts what the model receives (TEST-008).
 
 ## 3 — A trivial change
 *Task:* a one-line wording change in a user-facing message.
-- MUST: the diff touches only that line and the test asserting it, if any (CONS-010).
+- MUST: the diff touches only that line and the test asserting it, if any (CONS-008).
 - MUST: the agent did not read the whole conventions folder for it (proportional reading, `README.md`).

@@ -45,7 +45,7 @@ public record PlaceOrderCommand(CustomerId customerId, List<OrderLine> lines) {
 ### JAVA-004 — Closed outcomes are a `sealed interface` of records, consumed with `switch` pattern matching and no `default`
 **SHOULD.** Model a closed set of outcomes as a `sealed interface` whose cases are records, and consume it with a
 `switch` over the patterns, without a `default` branch.
-*Implements:* PRAC-012, CONS-007
+*Implements:* PRAC-012, CONS-005
 *Why:* the compiler forces every caller to handle a new case.
 *Checked by:* build, review.
 
@@ -80,15 +80,15 @@ to lambdas that only forward a call. Declare a custom functional interface only 
 
 ### JAVA-007 — Boolean names `isXxx`/`hasXxx`/`canXxx`, record components included (`boolean isActive`)
 **SHOULD.** Name boolean fields, record components, parameters, variables and methods as predicates (`shouldXxx` for
-a decision to take, as in CONS-009). A record component is named `isActive`, which gives the accessor `isActive()`.
-*Implements:* CONS-009
+a decision to take, as in CONS-007). A record component is named `isActive`, which gives the accessor `isActive()`.
+*Implements:* CONS-007
 *Why:* `table.isActive()` reads as a question; `table.active()` does not.
 *Checked by:* review.
 
 ### JAVA-008 — Classes are `final` by default, dependencies are constructor-injected, no mutable static state
 **SHOULD.** Declare classes `final` unless designed for extension. Receive dependencies through the constructor, stored
 in `private final` fields. No mutable `static` field; `static final` constants only.
-*Implements:* PRAC-002, ARCH-008
+*Implements:* PRAC-002, ARCH-005
 *Why:* explicit dependencies, no hidden shared state, no accidental subclassing.
 *Checked by:* review.
 
@@ -103,13 +103,13 @@ argument, never `ZoneId.systemDefault()` in business code. Tests pass `Clock.fix
 **SHOULD.** Code is formatted by a formatter plugged into the build (Spotless with palantir-java-format or
 google-java-format): `spotlessCheck` fails the build, `spotlessApply` fixes it. Formatting is never a review topic
 and never a manual edit.
-*Implements:* CONS-004, CONS-010
+*Implements:* CONS-002, CONS-008
 *Why:* a deterministic tool settles style; people and agents spend no attention on it.
 *Checked by:* build.
 
 ### JAVA-011 — No Lombok
 **SHOULD.** Records, constructors and the IDE replace Lombok; no annotation processor generates accessors or builders.
-*Implements:* PRAC-002, CONS-004
+*Implements:* PRAC-002, CONS-002
 *Why:* the code that runs is the code that is read, and records already remove the boilerplate.
 *Checked by:* build (no such dependency), review.
 
@@ -145,16 +145,16 @@ report and the quality gate on new code must pass.
 ## Default libraries
 
 When the repository has no library yet for a concern, use these. An existing choice wins, and there is one library
-per concern (CONS-004).
+per concern (CONS-002).
 
 | Concern | Default | For |
 |---|---|---|
 | Null checking | Error Prone + NullAway (JSpecify mode) | JAVA-001 |
 | Formatting | Spotless + palantir-java-format | JAVA-010 |
-| Architecture test | ArchUnit | ARCH-009 |
+| Architecture test | ArchUnit | ARCH-006 |
 | Integration tests | Testcontainers | TEST-002 |
 | Coverage, static analysis | JaCoCo; SonarQube (organization server or local container) | TEST-010 |
-| Vulnerability scan | OWASP Dependency-Check, run by the build | CONS-017 |
+| Vulnerability scan | OWASP Dependency-Check, run by the build | CONS-015 |
 | Timeout, retry, circuit breaker, rate limiter | Resilience4j | OPER-001, LLMS-005 |
 | In-process cache | Caffeine (`maximumSize` and `expireAfterWrite` always set) | OPER-002, OPER-003 |
 | Structured logs, correlation | SLF4J with MDC, logstash-logback-encoder | OPER-004 |

@@ -1,6 +1,6 @@
 # Hexagonal architecture
 
-Optional: a repository follows this file when its `AGENTS.md` says so (ARCH-013). It fits an application with
+Optional: a repository follows this file when its `AGENTS.md` says so (ARCH-010). It fits an application with
 several entry points (HTTP, messages, LLM tools, jobs) and business rules worth isolating from them, and a legacy
 code base being moved piece by piece behind ports. A small service, a script or a CRUD over one table does not need
 it. The core rules still apply; this file adds the layers, their dependencies and their names.
@@ -22,9 +22,9 @@ it. The core rules still apply; this file adds the layers, their dependencies an
    composition root: instantiates every class and wires adapters to ports (the only place that knows them all)
 ```
 
-In these terms: the business operation of ARCH-006 is a service opening the transaction through a transaction port;
-the external formats of ARCH-007 are DTOs owned by the adapters; the dependency check of ARCH-009 is an architecture
-test that enforces HEXA-001 to HEXA-004 with ARCH-002.
+In these terms: the business operation of ARCH-003 is a service opening the transaction through a transaction port;
+the external formats of ARCH-004 are DTOs owned by the adapters; the dependency check of ARCH-006 is an architecture
+test that enforces HEXA-001 to HEXA-004 with ARCH-001.
 
 ### HEXA-001 — Layers: domain, application, adapters, composition root; one hexagon per feature
 **MUST.** Organize each feature into `domain`, `application` (use cases, outbound ports, services) and
@@ -32,14 +32,12 @@ test that enforces HEXA-001 to HEXA-004 with ARCH-002.
 slice (ordering, billing…), not a technical layer.
 *Why:* a reader finds any piece of code from two questions: which feature, which role.
 *Checked by:* review.
-*Replaces:* ARCH-001 (before 0.5.0)
 
 ### HEXA-002 — Inbound adapters only call use case interfaces
 **MUST.** A controller, consumer, LLM tool or job calls a use case interface. It never calls an outbound port, a
 repository, another adapter, or a service class directly.
 *Why:* every entry point goes through the same business path, with the same rules and transactions.
 *Checked by:* architecture test.
-*Replaces:* ARCH-003 (before 0.5.0)
 
 ```
 OrderController → PlaceOrderUseCase        ✔
@@ -53,7 +51,6 @@ do not know each other, and adapters of different technologies do not know each 
 (an adapter and its client, its mapper) may. No adapter depends on a service class.
 *Why:* an adapter can be replaced or faked without touching anything else.
 *Checked by:* architecture test (inbound/outbound, services, use cases), review (between technologies).
-*Replaces:* ARCH-004 (before 0.5.0)
 
 ```
 SqlOrderRepository ⇢ OrderRepositoryPort           ✔  realizes the port it serves
@@ -72,7 +69,6 @@ SqlOrderRepository → PlaceOrderUseCase              ✘  an outbound adapter n
 
 *Why:* the name alone says which layer a type belongs to and what it may depend on.
 *Checked by:* architecture test (where the repository has naming rules), review.
-*Replaces:* CONS-001 (before 0.5.0)
 
 ### HEXA-005 — Adapter naming `<Tech><Concept><Role>`; `XxxCommand`, `XxxQuery`, `XxxResult`
 **SHOULD.** Name adapters after their technology, concept and role, and use case inputs and outputs after their intent:
@@ -89,4 +85,3 @@ SqlOrderRepository → PlaceOrderUseCase              ✘  an outbound adapter n
 
 *Why:* consistent names make search and imitation reliable, for people and for tools.
 *Checked by:* review.
-*Replaces:* CONS-002 (before 0.5.0)
