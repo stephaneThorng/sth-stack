@@ -1,6 +1,6 @@
 # Development conventions
 
-Version **0.3.0** · see `CHANGELOG.md`.
+Version **0.3.1** · see `CHANGELOG.md`.
 
 A shared core of conventions, identical in every repository that uses it, so that people and AI coding agents write
 code that fits the first time. These are project norms: they describe what the result must respect, whatever tools

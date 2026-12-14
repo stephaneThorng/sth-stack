@@ -11,21 +11,23 @@ tested and operated, so that a change fits the first time.
 | Folder | What it holds |
 |---|---|
 | `conventions/` | What is copied into each repository as `docs/conventions/`: the rules, the language files, the templates. Start with `conventions/README.md`. |
-| `scripts/` | `lint.py` checks the conventions folder (rule format, identifiers, references, wording, size, version). |
+| `examples/` | The examples of each language as code that compiles and passes its tests: `examples/java` for `java-examples.md`. Not copied into repositories. |
+| `scripts/` | `lint.py` checks the conventions folder (rule format, identifiers, references, wording, size, version); `check_examples.py` checks that every line of an examples file exists in `examples/`. |
 
-Planned: `examples/` (the examples of each language as compiled, tested code), `evals/` (real tasks given to a fresh
-agent before each release), `scripts/sync` (install or update `docs/conventions/` in a repository from a tag), and a
-TypeScript language file.
+Planned: `evals/` (real tasks given to a fresh agent before each release), `scripts/sync` (install or update
+`docs/conventions/` in a repository from a tag), and a TypeScript language file with its examples.
 
 ## Checks
 
 ```sh
 python scripts/lint.py                          # the source folder
 python scripts/lint.py path/to/docs/conventions # a copy installed in a repository
-cd scripts && python -m unittest test_lint      # the lint's own tests
+python scripts/check_examples.py                # the examples files quote compiled code
+cd examples/java && ./gradlew build             # the Java examples compile and pass (Java 25, Docker running)
+cd scripts && python -m unittest                # the scripts' own tests
 ```
 
-Python 3.10 or later, no dependency.
+Python 3.10 or later, no dependency. A test skipped by the Java build (no Docker) has not passed.
 
 ## Install in a repository
 
@@ -34,5 +36,6 @@ Until `scripts/sync` exists: copy `conventions/` to the repository's `docs/conve
 
 ## Changing the conventions
 
-Follow *Evolving the conventions* in `conventions/README.md`. Every change keeps `python scripts/lint.py` green and
+Follow *Evolving the conventions* in `conventions/README.md`. A change to an examples file starts in `examples/`:
+change the code and its tests, then quote it. Every change keeps every check above green and
 gets a `conventions/CHANGELOG.md` entry; a release is a git tag named after the version (`v0.3.0`).

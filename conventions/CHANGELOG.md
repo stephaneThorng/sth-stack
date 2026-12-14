@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.1 — 2026-12-14
+
+- `languages/java-examples.md` quotes code that compiles and passes its tests (`examples/java` in the conventions
+  source repository). Fixes on the way: the accepted decision carries the delivery date; the command refuses two
+  lines for one product; the stock lock also reads the closed days, and locks rows in a fixed order; rejections and
+  invalid input answer in the Problem Details format (ARCH-011) through one error mapping; request fields are
+  nullable and checked by `toCommand`, unknown fields are dropped; the composition root sets the tool error handler.
+
 ## 0.3.0 — 2026-12-14
 
 - MUST now means non-negotiable: 26 rules stay MUST (24 in the core, JAVA-001 and JAVA-009), the other 63 become

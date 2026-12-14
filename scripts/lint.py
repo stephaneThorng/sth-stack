@@ -16,7 +16,7 @@ TECHNOLOGY_NAMES = [
     "npm", "Node",
 ]
 MAX_LINE_LENGTH = 120
-SIZE_LIMITS = {"core": 150, "language": 170, "examples": 400, "README.md": 150, "templates/AGENTS.md": 200}
+SIZE_LIMITS = {"core": 150, "language": 170, "examples": 450, "README.md": 150, "templates/AGENTS.md": 200}
 
 RULE_HEADING = re.compile(r"^### ([A-Z]{4}-\d{3}) — \S")
 EXAMPLE_HEADING = re.compile(r"^## (EX-\d{2}) — \S")
