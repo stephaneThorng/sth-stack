@@ -83,10 +83,17 @@ closed hierarchy and handle it with an exhaustive match that has no default bran
 *Why:* adding a case breaks the build at every place that must handle it.
 *Checked by:* build (exhaustiveness, where the language checks it), review (no default branch).
 
-### PRAC-013 — Domain logic is written as pure functions
-**SHOULD.** Domain rules take their inputs as parameters and return a result, without side effects, hidden state or
-I/O. Composition of small functions beats a long method with intermediate mutations.
-*Why:* pure functions are trivial to test and safe to reuse.
+### PRAC-013 — Business rules are pure functions that return their decision as a value
+**SHOULD.** A functional core inside an imperative shell: business rules take their inputs as parameters and return
+a result, without side effects, hidden state or I/O; the code around them does the I/O. In practice:
+- A decision is a value (accepted with its dates, rejected with its reason), never an action taken or an exception.
+- A business condition is a small named function (`isClosedOn`, `hasAtLeast`), composed with others rather than
+  nested in a long `if` chain.
+- A validation that can fail for several reasons returns all of them, not only the first.
+- The language's own features are enough (closed types, exhaustive matching, immutable values, pipelines); a
+  functional programming library is a dependency like any other (CONS-002).
+*Why:* pure functions are trivial to test and safe to reuse, and a decision returned as a value can be tested
+without any infrastructure.
 *Checked by:* review.
 
 ### PRAC-014 — SOLID, made concrete

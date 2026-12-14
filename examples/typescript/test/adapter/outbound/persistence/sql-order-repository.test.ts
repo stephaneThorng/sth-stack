@@ -10,7 +10,7 @@ import { placeOrderCommand } from '../../../../src/application/usecase/order-use
 import { fixedClock } from '../../../../src/domain/clock.js';
 import { parseCustomerId, type CustomerId } from '../../../../src/domain/customer-id.js';
 import { parseIdempotencyKey } from '../../../../src/domain/idempotency-key.js';
-import type { NewOrder } from '../../../../src/domain/new-order.js';
+import type { NewOrder } from '../../../../src/application/model/new-order.js';
 import { newOrderId, type OrderId } from '../../../../src/domain/order-id.js';
 import { orderLine } from '../../../../src/domain/order-line.js';
 import { OrderPolicy } from '../../../../src/domain/order-policy.js';

@@ -3,7 +3,7 @@ import type { IdempotencyKey } from '../../domain/idempotency-key.js';
 import { InvalidValueError } from '../../domain/invalid-value-error.js';
 import type { OrderId } from '../../domain/order-id.js';
 import type { OrderLine } from '../../domain/order-line.js';
-import type { OrderSummary } from '../../domain/order-summary.js';
+import type { OrderSummary } from '../model/order-summary.js';
 import type { RejectionReason } from '../../domain/rejection-reason.js';
 
 export interface OrderUseCase {

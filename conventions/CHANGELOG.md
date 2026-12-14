@@ -23,6 +23,11 @@ the references in `AGENTS.md` and `docs/DEVIATIONS.md` with the mapping below.
 - New *Tools* section in `README.md`: a tool named by *Checked by* is used when the repository has it, otherwise the
   rule is checked in review. JAVA-001 and TSCR-001 keep their MUST on the code, not on the checker.
 - `templates/AGENTS.md`: new *Architecture* section.
+- New HEXA-006: each data type lives where its purpose says (domain rule, use case contract, `application/model`
+  for what a use case and a port share, adapter format). The examples move `OrderSummary` and `NewOrder` from
+  `domain` to `application/model`.
+- PRAC-013 is concrete: a decision returned as a value, small named conditions, validations that report every
+  failure, no functional programming library by default.
 
 ## 0.4.0 — 2026-12-14
 

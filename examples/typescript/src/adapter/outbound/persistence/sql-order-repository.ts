@@ -1,11 +1,11 @@
 import type { OrderRepositoryPort } from '../../../application/port/outbound/order-repository-port.js';
 import type { CustomerId } from '../../../domain/customer-id.js';
 import type { IdempotencyKey } from '../../../domain/idempotency-key.js';
-import type { NewOrder } from '../../../domain/new-order.js';
+import type { NewOrder } from '../../../application/model/new-order.js';
 import { parseOrderId, type OrderId } from '../../../domain/order-id.js';
 import type { OrderLine } from '../../../domain/order-line.js';
 import { parseOrderStatus } from '../../../domain/order-status.js';
-import type { OrderSummary } from '../../../domain/order-summary.js';
+import type { OrderSummary } from '../../../application/model/order-summary.js';
 import { productId } from '../../../domain/product-id.js';
 import { StockSnapshot } from '../../../domain/stock-snapshot.js';
 import type { KyselyTransactionAdapter } from './kysely-transaction-adapter.js';

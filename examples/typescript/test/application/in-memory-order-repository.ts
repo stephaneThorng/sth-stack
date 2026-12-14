@@ -1,9 +1,9 @@
 import type { OrderRepositoryPort } from '../../src/application/port/outbound/order-repository-port.js';
 import type { CustomerId } from '../../src/domain/customer-id.js';
 import type { IdempotencyKey } from '../../src/domain/idempotency-key.js';
-import type { NewOrder } from '../../src/domain/new-order.js';
+import type { NewOrder } from '../../src/application/model/new-order.js';
 import type { OrderId } from '../../src/domain/order-id.js';
-import type { OrderSummary } from '../../src/domain/order-summary.js';
+import type { OrderSummary } from '../../src/application/model/order-summary.js';
 import type { ProductId } from '../../src/domain/product-id.js';
 import { StockSnapshot } from '../../src/domain/stock-snapshot.js';
 

@@ -8,7 +8,7 @@ import com.example.order.application.usecase.OrderUseCase.OrderQuery;
 import com.example.order.domain.CustomerId;
 import com.example.order.domain.OrderId;
 import com.example.order.domain.OrderStatus;
-import com.example.order.domain.OrderSummary;
+import com.example.order.application.model.OrderSummary;
 import dev.langchain4j.agent.tool.ToolExecutionRequest;
 import dev.langchain4j.agent.tool.ToolSpecification;
 import dev.langchain4j.agent.tool.ToolSpecifications;

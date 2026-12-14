@@ -27,9 +27,9 @@ the external formats of ARCH-004 are DTOs owned by the adapters; the dependency 
 test that enforces HEXA-001 to HEXA-004 with ARCH-001.
 
 ### HEXA-001 — Layers: domain, application, adapters, composition root; one hexagon per feature
-**MUST.** Organize each feature into `domain`, `application` (use cases, outbound ports, services) and
-`adapter` (`inbound`, `outbound`), plus one composition root for the whole application. A feature is a vertical
-slice (ordering, billing…), not a technical layer.
+**MUST.** Organize each feature into `domain`, `application` (use cases, outbound ports, the data they share in `model`,
+services) and `adapter` (`inbound`, `outbound`), plus one composition root for the whole application. A feature is a
+vertical slice (ordering, billing…), not a technical layer.
 *Why:* a reader finds any piece of code from two questions: which feature, which role.
 *Checked by:* review.
 
@@ -84,4 +84,20 @@ SqlOrderRepository → PlaceOrderUseCase              ✘  an outbound adapter n
 | Adapter data contract | `<Concept>Request`, `<Concept>Response`, `<Concept>Payload` | `PlaceOrderRequest` |
 
 *Why:* consistent names make search and imitation reliable, for people and for tools.
+*Checked by:* review.
+
+### HEXA-006 — Each data type lives where its purpose says: rule, contract or format
+**SHOULD.** Before creating a type, ask what it is for:
+
+| The data… | Lives in | Example |
+|---|---|---|
+| carries a rule or an invariant, or is used to decide | `domain` | `OrderId`, `OrderLine`, `StockSnapshot`, `OrderDecision` |
+| is the input or the outcome of one use case | `application/usecase`, with its interface | `PlaceOrderCommand`, `PlaceOrderResult` |
+| is shared by a use case and a port: a read view, a record to store | `application/model` | `OrderSummary`, `NewOrder` |
+| is a format of the outside world | the adapter that speaks it | `PlaceOrderRequest`, a table row, `OrderStatusPayload` |
+
+A use case contract is made of domain values that are already valid (`CustomerId`, never a raw string): the adapter
+parses (PRAC-015). A domain type is never created only to mirror a table: data that is only read is a view in
+`application/model`, returned by the port as is. Each move between columns is one mapping, in one place.
+*Why:* without the question, the same order exists three times, or the domain fills with types that decide nothing.
 *Checked by:* review.

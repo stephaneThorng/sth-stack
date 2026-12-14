@@ -4,7 +4,7 @@ import type {
   PlaceOrderCommand,
   PlaceOrderResult,
 } from '../../../src/application/usecase/order-use-case.js';
-import type { OrderSummary } from '../../../src/domain/order-summary.js';
+import type { OrderSummary } from '../../../src/application/model/order-summary.js';
 
 /** Hand-written fake of the use case for inbound adapter tests: answers what the test set, records what it got. */
 export class FakeOrderUseCase implements OrderUseCase {

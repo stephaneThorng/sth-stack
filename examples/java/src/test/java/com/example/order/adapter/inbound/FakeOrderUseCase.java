@@ -1,7 +1,7 @@
 package com.example.order.adapter.inbound;
 
 import com.example.order.application.usecase.OrderUseCase;
-import com.example.order.domain.OrderSummary;
+import com.example.order.application.model.OrderSummary;
 import com.example.order.domain.RejectionReason;
 import java.util.HashMap;
 import java.util.Map;

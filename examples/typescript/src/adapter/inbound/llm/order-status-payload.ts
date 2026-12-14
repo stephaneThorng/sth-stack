@@ -1,4 +1,4 @@
-import type { OrderSummary } from '../../../domain/order-summary.js';
+import type { OrderSummary } from '../../../application/model/order-summary.js';
 
 /** What the model reads: owned by the adapter, never a domain object. Each outcome is named (LLMS-004). */
 export type OrderStatusPayload =

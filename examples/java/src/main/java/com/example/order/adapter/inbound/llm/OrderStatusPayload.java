@@ -1,6 +1,6 @@
 package com.example.order.adapter.inbound.llm;
 
-import com.example.order.domain.OrderSummary;
+import com.example.order.application.model.OrderSummary;
 import org.jspecify.annotations.NullMarked;
 
 /** What the model reads: owned by the adapter, never a domain object. Each case has its own JSON shape (LLMS-004). */

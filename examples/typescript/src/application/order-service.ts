@@ -1,7 +1,7 @@
-import type { NewOrder } from '../domain/new-order.js';
+import type { NewOrder } from './model/new-order.js';
 import { newOrderId } from '../domain/order-id.js';
 import type { OrderPolicy } from '../domain/order-policy.js';
-import type { OrderSummary } from '../domain/order-summary.js';
+import type { OrderSummary } from './model/order-summary.js';
 import type { StockSnapshot } from '../domain/stock-snapshot.js';
 import type { OrderRepositoryPort } from './port/outbound/order-repository-port.js';
 import type { TransactionPort } from './port/outbound/transaction-port.js';

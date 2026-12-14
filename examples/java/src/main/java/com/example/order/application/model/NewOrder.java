@@ -1,5 +1,9 @@
-package com.example.order.domain;
+package com.example.order.application.model;
 
+import com.example.order.domain.CustomerId;
+import com.example.order.domain.IdempotencyKey;
+import com.example.order.domain.OrderId;
+import com.example.order.domain.OrderLine;
 import java.time.LocalDate;
 import java.util.List;
 import org.jspecify.annotations.NullMarked;

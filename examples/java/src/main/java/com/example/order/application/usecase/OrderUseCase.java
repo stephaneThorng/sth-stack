@@ -4,7 +4,7 @@ import com.example.order.domain.CustomerId;
 import com.example.order.domain.IdempotencyKey;
 import com.example.order.domain.OrderId;
 import com.example.order.domain.OrderLine;
-import com.example.order.domain.OrderSummary;
+import com.example.order.application.model.OrderSummary;
 import com.example.order.domain.RejectionReason;
 import java.util.List;
 import java.util.Optional;
