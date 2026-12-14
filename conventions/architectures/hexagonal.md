@@ -26,6 +26,51 @@ In these terms: the business operation of ARCH-003 is a service opening the tran
 the external formats of ARCH-004 are DTOs owned by the adapters; the dependency check of ARCH-006 is an architecture
 test that enforces HEXA-001 to HEXA-004 with ARCH-001.
 
+## Example layout
+
+One feature (`order`) with the types of the examples files. Names are types; each file is named as the language
+wants (`OrderPolicy.java`, `order-policy.ts`). The example projects hold one feature only, so they skip that level.
+
+```
+src/
+├── order/                                   one feature, one hexagon (HEXA-001)
+│   ├── domain/                              rules and values: no framework, no I/O (ARCH-001)
+│   │   ├── OrderId                          identifier, parsed once (CONS-004)
+│   │   ├── OrderLine
+│   │   ├── StockSnapshot                    what the policy needs, loaded by a port
+│   │   ├── OrderDecision                    accepted | rejected: the decision as a value (PRAC-013)
+│   │   └── OrderPolicy                      the decision itself, pure, with an injected clock (ARCH-002)
+│   ├── application/
+│   │   ├── usecase/
+│   │   │   └── OrderUseCase                 interface, with PlaceOrderCommand, OrderQuery, PlaceOrderResult
+│   │   ├── port/outbound/
+│   │   │   ├── OrderRepositoryPort
+│   │   │   └── TransactionPort
+│   │   ├── model/                           shared by the use case and the ports (HEXA-006)
+│   │   │   ├── OrderSummary                 read view
+│   │   │   └── NewOrder                     record to store
+│   │   └── OrderService                     implements OrderUseCase: orchestrates, decides nothing
+│   └── adapter/
+│       ├── inbound/                         call OrderUseCase only (HEXA-002)
+│       │   ├── web/
+│       │   │   ├── PlaceOrderController
+│       │   │   ├── HttpErrors               the single error mapping of HTTP (CONS-005)
+│       │   │   └── dto/                     PlaceOrderRequest, PlaceOrderResponse, ProblemDetail
+│       │   └── llm/
+│       │       ├── OrderTools               the customer comes from the server, never from the model
+│       │       └── OrderStatusPayload
+│       └── outbound/                        implement a port, and nothing else (HEXA-003)
+│           └── persistence/
+│               ├── SqlOrderRepository       implements OrderRepositoryPort
+│               └── SqlTransactionAdapter    implements TransactionPort
+├── billing/                                 another feature, same shape
+└── config/                                  composition root: the only code that knows every class (ARCH-005)
+    └── OrderModule
+```
+
+Tests mirror this tree: `domain/` tests without doubles, `application/` tests with hand-written fakes of the ports,
+adapter tests through their framework, and one architecture test for the whole tree (ARCH-006).
+
 ### HEXA-001 — Layers: domain, application, adapters, composition root; one hexagon per feature
 **MUST.** Organize each feature into `domain`, `application` (use cases, outbound ports, the data they share in `model`,
 services) and `adapter` (`inbound`, `outbound`), plus one composition root for the whole application. A feature is a

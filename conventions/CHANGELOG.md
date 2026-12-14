@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.1 — 2026-12-15
+
+- `architectures/hexagonal.md`: an example layout of one feature, each folder with the rule it follows.
+
 ## 0.5.0 — 2026-12-14
 
 The core assumes no language and no architecture, and no rule requires installing a tool. Structural change: update
