@@ -12,16 +12,12 @@ tested and operated, so that a change fits the first time.
 |---|---|
 | `conventions/` | What is copied into each repository as `docs/conventions/`: the rules, the language files, the templates. Start with `conventions/README.md`. |
 | `examples/` | The examples of each language as code that compiles and passes its tests: `examples/java` for `java-examples.md`, `examples/typescript` for `typescript-examples.md`. Not copied into repositories. |
-| `evals/` | Real tasks given to a fresh agent before each release, with what the result must show. See `evals/README.md`. |
-| `scripts/` | `sync.py` installs or updates `docs/conventions/` in a repository; `lint.py` checks the conventions folder (rule format, identifiers, references, wording, size, version); `check_examples.py` checks that every line of an examples file exists in `examples/`; `prepare_eval.py` prepares a real-task check. |
-
-Planned: real-task checks for TypeScript (`evals/typescript`).
+| `evals/` | Three real tasks for a fresh agent, run when a change could alter what agents write. See `evals/README.md`. |
+| `scripts/` | `sync.py` installs or updates `docs/conventions/` in a repository; `check_examples.py` checks that every line of an examples file exists in `examples/`. |
 
 ## Checks
 
 ```sh
-python scripts/lint.py                          # the source folder
-python scripts/lint.py path/to/docs/conventions # a copy installed in a repository
 python scripts/check_examples.py                # the examples files quote compiled code
 cd examples/java && ./gradlew build             # the Java examples compile and pass (Java 25, Docker running)
 cd examples/typescript && npm ci && npm run check  # the TypeScript examples (Node 26, Docker running)
@@ -48,5 +44,4 @@ an older version; `--force` overrides both.
 
 Follow *Evolving the conventions* in `conventions/README.md`. A change to an examples file starts in `examples/`:
 change the code and its tests, then quote it. Every change keeps every check above green and
-gets a `conventions/CHANGELOG.md` entry; a release is a git tag named after the version (`v0.3.0`), set once the
-real-task checks of `evals/` pass.
+gets a `conventions/CHANGELOG.md` entry; a release is a git tag named after the version (`v0.3.0`).

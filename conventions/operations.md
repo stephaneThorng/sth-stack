@@ -5,10 +5,10 @@ call, a cache, an in-memory store or a log.
 
 ### OPER-001 — Every outbound call has a timeout and a bounded retry policy
 **MUST.** A call to another system (database, HTTP API, language model, queue) has an explicit timeout. Retries are
-bounded, use exponential backoff with jitter, and apply only to transient errors of idempotent operations (PRAC-016).
-A dependency that keeps failing is isolated by a circuit breaker. These policies come from the repository's
-resilience library or the client's own settings, applied in the adapter or as a decorator of the port; never as a
-hand-written loop.
+bounded, use exponential backoff with jitter, and apply only to transient errors of idempotent operations (PRAC-016). A
+dependency that keeps failing is isolated by a circuit breaker. These policies come from the repository's resilience
+library or the client's own settings, applied in the code that makes the call or as a wrapper of its interface; never as
+a hand-written loop.
 *Why:* a slow dependency without a timeout exhausts the threads; unbounded retries turn an outage into an overload.
 *Checked by:* review.
 
@@ -19,7 +19,7 @@ grows without bound with the number of users, sessions or messages.
 *Checked by:* review.
 
 ### OPER-003 — A cache is a bounded decorator with a complete key and a stated freshness
-**SHOULD.** A cache is a decorator of a port (PRAC-009), bounded (OPER-002), built with the repository's cache library.
+**SHOULD.** A cache wraps an interface (PRAC-009), is bounded (OPER-002), is, built with the repository's cache library.
 Its key holds everything that changes the result, tenant and language included, so that one tenant never reads
 another's data. Its freshness is stated: an expiry, or an invalidation on every write it depends on. Cache only
 what has been measured as slow or expensive.

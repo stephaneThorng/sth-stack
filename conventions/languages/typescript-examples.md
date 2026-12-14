@@ -1,7 +1,9 @@
 # TypeScript examples
 
-One small, complete example per building block of the hexagon, on a neutral domain (customers placing orders), with
-the same numbers as the examples of the other languages. Imitate the structure, the names and the tests; replace the
+One small, complete example per building block of `architectures/hexagonal.md`, on a neutral domain (customers
+placing orders), with the same numbers as the examples of the other languages. In a repository with another
+architecture, keep what each example shows for its rules and put the code where the repository's architecture says
+(ARCH-013). Imitate the structure, the names and the tests; replace the
 domain. Where a library is unavoidable, the example is illustrated with Kysely (SQL), Fastify (HTTP), the AI SDK (LLM
 tools) and zod (schemas): keep the shape, use the repository's own libraries. Imports are omitted. The snippets are
 taken from code that passes `npm run check` (`examples/typescript` in the conventions source repository), where the
@@ -36,7 +38,7 @@ export function tryParseOrderId(raw: string): OrderId | undefined {
 the database returns lower-case identifiers, and branded strings are compared with `===`.
 
 ## EX-02 — Use case interface with its command, query and results
-Rules: ARCH-001, CONS-001, CONS-002, CONS-007, PRAC-012, PRAC-015, PRAC-016, TSCR-002, TSCR-004, TSCR-005.
+Rules: HEXA-001, HEXA-004, HEXA-005, CONS-007, PRAC-012, PRAC-015, PRAC-016, TSCR-002, TSCR-004, TSCR-005.
 
 ```ts
 export interface OrderUseCase {
@@ -75,7 +77,7 @@ export function placeOrderCommand(
 ```
 
 ## EX-03 — Domain policy: a pure rule with an injected clock
-Rules: ARCH-002, ARCH-005, CONS-001, PRAC-003, PRAC-011, PRAC-013, TSCR-005, TSCR-008.
+Rules: ARCH-002, ARCH-005, HEXA-004, PRAC-003, PRAC-011, PRAC-013, TSCR-005, TSCR-008.
 
 ```ts
 /** The only source of time (PRAC-003). Carries the shop's time zone, which defines "today". */
@@ -112,7 +114,7 @@ export class OrderPolicy {
 ```
 
 ## EX-04 — Service: orchestrates ports inside a transaction, decides nothing
-Rules: ARCH-005, ARCH-006, CONS-001, PRAC-008, PRAC-016, TSCR-005, TSCR-007, TSCR-010.
+Rules: ARCH-005, ARCH-006, HEXA-004, PRAC-008, PRAC-016, TSCR-005, TSCR-007, TSCR-010.
 
 ```ts
 /** Orchestrates the ports inside a transaction; the decision itself is the policy's. */
@@ -158,7 +160,7 @@ export class OrderService implements OrderUseCase {
 ```
 
 ## EX-05 — Outbound port and its repository adapter (illustrated with Kysely)
-Rules: ARCH-004, ARCH-006, CONS-001, CONS-002, PRAC-008, PRAC-014, PRAC-018, TSCR-008, TSCR-010.
+Rules: HEXA-003, ARCH-006, HEXA-004, HEXA-005, PRAC-008, PRAC-014, PRAC-018, TSCR-008, TSCR-010.
 
 There is no thread to hold the transaction: `AsyncLocalStorage` carries it along the asynchronous chain that awaits
 it. The table types (`OrderTables`) are generated from the schema in a repository and written by hand here. The pool
@@ -215,7 +217,7 @@ export class SqlOrderRepository implements OrderRepositoryPort {
 ```
 
 ## EX-06 — Inbound HTTP adapter: DTOs, parsing at the boundary, one error mapping (illustrated with Fastify)
-Rules: ARCH-003, ARCH-007, ARCH-011, CONS-002, CONS-007, PRAC-004, PRAC-006, PRAC-015, TSCR-005, TSCR-006.
+Rules: HEXA-002, ARCH-007, ARCH-011, HEXA-005, CONS-007, PRAC-004, PRAC-006, PRAC-015, TSCR-005, TSCR-006.
 
 ```ts
 export class PlaceOrderController {
@@ -268,7 +270,7 @@ export function registerHttpErrors(app: FastifyInstance): void {
 a request decorator (`declareAuthenticatedCustomer`, `setAuthenticatedCustomer`) filled by the authentication hook.
 
 ## EX-07 — Inbound LLM tool: identity bound by the server (illustrated with the AI SDK)
-Rules: ARCH-003, ARCH-007, CONS-007, PRAC-006, PRAC-012, PRAC-015, LLMS-003, LLMS-004.
+Rules: HEXA-002, ARCH-007, CONS-007, PRAC-006, PRAC-012, PRAC-015, LLMS-003, LLMS-004.
 
 The customer is the tool's context: the server sets it for each call (`toolsContext`) from the authenticated caller,
 so the model never supplies an identity. The SDK validates the model's input against `inputSchema` before calling
@@ -416,7 +418,7 @@ export class DirectTransactions implements TransactionPort {
 never reaches the model.
 
 ## EX-10 — Architecture test (illustrated with dependency-cruiser)
-Rules: ARCH-002, ARCH-003, ARCH-004, ARCH-009, CONS-001, TEST-003, TSCR-015.
+Rules: ARCH-002, HEXA-002, HEXA-003, ARCH-009, HEXA-004, TEST-003, TSCR-015.
 
 ```ts
 const rules: IForbiddenRuleType[] = [
@@ -426,7 +428,7 @@ const rules: IForbiddenRuleType[] = [
     to: { pathNot: DOMAIN },
   },
   {
-    name: 'ARCH-003 inbound adapters only call use cases',
+    name: 'HEXA-002 inbound adapters only call use cases',
     from: { path: INBOUND },
     to: { path: [OUTBOUND, PORTS] },
   },

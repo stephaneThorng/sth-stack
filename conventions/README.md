@@ -1,9 +1,10 @@
 # Development conventions
 
-Version **0.4.0** · see `CHANGELOG.md`.
+Version **0.5.0** · see `CHANGELOG.md`.
 
 A shared core of conventions, identical in every repository that uses it, so that people and AI coding agents write
-code that fits the first time. These are project norms: they describe what the result must respect, whatever tools
+code that fits the first time. The core assumes no language and no architecture: those are the repository's choice,
+declared in its `AGENTS.md`. These are project norms: they describe what the result must respect, whatever tools
 or personal workflow produced it. Each repository adds its own `AGENTS.md` at its root (stack, commands, recipes),
 plus `docs/DEVIATIONS.md`, `docs/GLOSSARY.md` and `docs/adr/`.
 
@@ -11,22 +12,24 @@ plus `docs/DEVIATIONS.md`, `docs/GLOSSARY.md` and `docs/adr/`.
 
 | File | What it covers |
 |---|---|
-| `architecture.md` | Layers, dependency direction, ports and adapters, ADRs (ARCH-nnn) |
-| `consistency.md` | Naming, imitation, one way per concern, small diffs, glossary (CONS-nnn) |
+| `architecture.md` | Business rules apart from I/O, dependency direction, transactions, ADRs, APIs, migrations (ARCH-nnn) |
+| `architectures/hexagonal.md` | Optional: layers, ports and adapters, and their names, for repositories that follow it (HEXA-nnn) |
+| `consistency.md` | Imitation, one way per concern, naming, small diffs, glossary (CONS-nnn) |
 | `code-design.md` | Composition, flag parameters, command-query separation, short functions, money, exceptions (CODE-nnn) |
 | `good-practices.md` | Null-safety, immutability, time, validation, security, idempotence, SOLID (PRAC-nnn) |
 | `operations.md` | Timeouts and retries, bounded memory, caches, structured logs (OPER-nnn) |
 | `testing.md` | Test pyramid, test-first, behavior over implementation, coverage, definition of done (TEST-nnn) |
 | `llm.md` | Optional: prompts, tools and model output in applications that use a language model (LLMS-nnn) |
-| `languages/java.md` | Concrete Java rules and default libraries (JAVA-nnn) |
-| `languages/java-examples.md` | Java code for each building block (EX-01 to EX-10) |
-| `languages/typescript.md` | Concrete TypeScript rules and default libraries (TSCR-nnn) |
+| `languages/java.md` | Optional: concrete Java rules and default libraries (JAVA-nnn) |
+| `languages/java-examples.md` | Java code for each building block of the hexagonal architecture (EX-01 to EX-10) |
+| `languages/typescript.md` | Optional: concrete TypeScript rules and default libraries (TSCR-nnn) |
 | `languages/typescript-examples.md` | TypeScript code for each building block (EX-01 to EX-10, same blocks as Java) |
 | `templates/` | `AGENTS.md`, `CLAUDE.md.template`, `DEVIATIONS.md`, `GLOSSARY.md`, `ADR.md` for a repository |
 
 ## When to read which file
 
-- Before any code change: `architecture.md`, `consistency.md`, `code-design.md`, the language file, and the
+- Before any code change: `architecture.md`, `consistency.md`, `code-design.md`, the architecture the repository
+  declares (`architectures/hexagonal.md` or its `AGENTS.md`), the language file if there is one, and the
   repository's `docs/GLOSSARY.md`.
 - When writing a new building block: the matching example in the language's examples file.
 - Before writing a test: `testing.md`.
@@ -45,7 +48,7 @@ and the conventions, not a listed gap.
 
 Never edit the files of this folder inside a repository. What a deviation needs depends on the rule's strength:
 
-| | **MUST** (24 rules in the core, plus the language file's: non-negotiable) | **SHOULD** (the default) |
+| | **MUST** (non-negotiable) | **SHOULD** (the default) |
 |---|---|---|
 | Lasting, for the whole repository | An ADR (ARCH-010), then a line in `docs/DEVIATIONS.md` | A line in `docs/DEVIATIONS.md`: "not applicable", or the value the repository uses instead |
 | In a single change | Not allowed without an ADR | Justified in the change, with the rule's identifier |
@@ -54,16 +57,23 @@ Thresholds written in a rule (function length, coverage) are defaults: a reposit
 
 ## Rule identifiers
 
-Every rule has a stable identifier: a four-letter prefix and a number (`ARCH-003`). Prefixes: ARCH architecture,
+Every rule has a stable identifier: a four-letter prefix and a number (`ARCH-005`). Prefixes: ARCH architecture,
 CONS consistency, CODE code design, PRAC good practices, OPER operations, TEST testing, LLMS language models, and one
 per language (JAVA for Java, TSCR for TypeScript). Cite the identifier in reviews, deviations and ADRs. Each rule
-states its strength (**MUST** or **SHOULD**), why it exists, and what checks it.
+states its strength (**MUST** or **SHOULD**), why it exists, and what checks it. HEXA marks the optional hexagonal
+architecture file.
+
+## Tools
+
+*Checked by* names a tool (an architecture test, a null checker, a linter, a quality server such as SonarQube) only
+as the way to check the rule when the repository has that tool. Without it, the rule is checked in review: no rule
+requires installing a tool, and adding one is the repository's decision (an `AGENTS.md` line or an ADR).
 
 ## Evolving the conventions
 
 When the same mistake comes back, fix it at the highest level that works, in this order:
-1. **Architecture**: make the mistake impossible (a type, a module boundary, a port).
-2. **Automated checks**: the compiler, a linter, the formatter, the architecture test, a test.
+1. **Design**: make the mistake impossible (a type, a module boundary, an interface).
+2. **Automated checks** the repository already has: the compiler, a linter, the formatter, a dependency check, a test.
 3. **Documentation**: a rule in this folder or a line in `AGENTS.md`, only when nothing above can express it.
 
 A new rule starts from a signal: the same review comment made twice, or a mistake an agent repeats. A rule that a
@@ -72,8 +82,8 @@ rule leaves its number unused.
 
 Each change gets a `CHANGELOG.md` entry and a version: patch for wording and examples, minor for a new rule or a
 stricter rule (a new MUST included), major for a change of structure (files, identifiers, the meaning of MUST and
-SHOULD). Before a release, the real-task checks of the conventions' source repository run again: a fresh agent
-performs each recipe and its result is compared with the conventions.
+SHOULD). When a change could alter what an agent writes, the real-task checks of the conventions' source
+repository run again (`evals/README.md`).
 
 ## Install and update
 
@@ -85,9 +95,8 @@ Install in a repository:
    If it already has one, add the line `@AGENTS.md` to it.
 3. Copy `templates/DEVIATIONS.md` and `templates/GLOSSARY.md` to `docs/`, and create `docs/adr/` from
    `templates/ADR.md`. Fill them from the actual code.
-4. Set up the checks the conventions rely on: the architecture test (ARCH-009, see the language's examples file), the
-   null checker and the formatter of the language file. List each one not set up yet in `docs/DEVIATIONS.md`, and
-   fill the table *How the conventions are enforced here* of `AGENTS.md`.
+4. Fill the *Architecture* section of `AGENTS.md` (ARCH-013), and the table *How the conventions are enforced
+   here* with the tools the repository already has. Adding a tool is optional, decided by the repository.
 
 The source repository's `scripts/sync.py` does step 1 and copies the templates of steps 2 and 3 that the repository
 lacks; filling them stays manual.

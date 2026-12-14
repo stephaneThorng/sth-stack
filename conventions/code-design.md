@@ -10,8 +10,8 @@ class extended to override one method.
 *Checked by:* review.
 
 ```
-CachedMenuRepository extends SqlMenuRepository          ✘  inherits every detail of the SQL adapter
-CachedMenuRepository implements MenuRepositoryPort      ✔  wraps any MenuRepositoryPort (PRAC-009)
+a menu cache that inherits from the SQL menu repository     ✘  depends on every detail of the SQL code
+a menu cache that wraps any implementation of the interface  ✔  works with any of them (PRAC-009)
 ```
 
 ### CODE-002 — No boolean flag parameter

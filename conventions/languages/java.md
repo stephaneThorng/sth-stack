@@ -3,12 +3,12 @@
 Concrete Java rules for repositories written in Java (21 or later). Each rule implements one or more rules of the
 core; read the core first. Read this file before changing any Java code; `java-examples.md` shows them applied.
 
-### JAVA-001 — Every class is `@NullMarked` (JSpecify); nullable values are `@Nullable`; the null checker fails the build
+### JAVA-001 — Every class is `@NullMarked` (JSpecify); nullable values are `@Nullable`
 **MUST.** Annotate every class (or package) with `@NullMarked` and every value that may be null with `@Nullable`.
-A null checker (NullAway or equivalent) runs as a compile error on production code.
+When the repository has a null checker (NullAway or equivalent), it runs as a compile error on production code.
 *Implements:* PRAC-001
-*Why:* nullness is part of the type, checked at compile time.
-*Checked by:* build.
+*Why:* nullness is part of the type, and a checker can then prove it at compile time.
+*Checked by:* build when the repository has a null checker, review otherwise.
 
 ```java
 @NullMarked

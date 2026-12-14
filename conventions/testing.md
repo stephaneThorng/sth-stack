@@ -2,23 +2,24 @@
 
 Read before writing a test.
 
-| Layer | Kind of test | Test doubles allowed |
+| Code | Kind of test | Test doubles allowed |
 |---|---|---|
-| Domain | Unit test, plain inputs and outputs | None (fixed clock only) |
-| Application | Unit test of the service | Hand-written fakes of the outbound ports |
-| Inbound adapters | Test through the adapter's entry point (real HTTP call; tool call through the model framework's executor) | Hand-written fake of the use case |
-| Outbound adapters | Integration test against the real technology (database in a container) | None |
-| Whole repository | Architecture test | Not applicable |
+| Business rules | Unit test, plain inputs and outputs | None (fixed clock only) |
+| Business operations (orchestration) | Unit test | Hand-written fakes of the outside systems' interfaces |
+| Entry points (HTTP, consumers, tools) | Test through the entry point (real HTTP call; tool call through the model library) | Hand-written fake of the business operation |
+| Code that reaches an outside system | Integration test against the real technology (database in a container) | None |
+| Whole repository | The dependency check, if the repository has one (ARCH-009) | Not applicable |
 
-### TEST-001 — Domain: unit tests without mocks. Application: hand-written fake ports
-**SHOULD.** Domain tests use real objects only. Application tests replace outbound ports with small hand-written fakes
-(an in-memory repository, a recording gateway), not a mocking library.
+### TEST-001 — Business rules: unit tests without mocks. Outside systems: hand-written fakes
+**SHOULD.** Tests of business rules use real objects only. Tests of a business operation replace the outside systems
+it reaches with small hand-written fakes of their interfaces (an in-memory repository, a recording gateway), not a
+mocking library.
 *Why:* fakes test behaviour, not call sequences, and survive refactoring.
 *Checked by:* review.
 
 ### TEST-002 — Persistence against a real database; HTTP through a real call
 **SHOULD.** A repository is tested against the same database engine as production, started for the test. An HTTP
-adapter is tested by sending a real request to the running route.
+route is tested by sending a real request to the running application.
 *Why:* query syntax, constraints and serialization only fail for real.
 *Checked by:* review.
 
@@ -54,10 +55,10 @@ declaring done. A test skipped because its environment is missing (no container,
 *Checked by:* build.
 
 ### TEST-008 — Tests verify behavior through public interfaces
-**SHOULD.** Test through the public entry point of the unit (use case, policy, adapter), never private methods or
-internal call sequences. A test keeps passing when only the internals change. Sanity check: invert one condition in
-the code under test; at least one test must fail. A test that would pass if every method returned nothing is
-rewritten or deleted.
+**SHOULD.** Test through the public entry point of the unit (business operation, rule, entry point), never private
+methods or internal call sequences. A test keeps passing when only the internals change. Sanity check: invert one
+condition in the code under test; at least one test must fail. A test that would pass if every method returned nothing
+is rewritten or deleted.
 *Why:* tests coupled to the implementation break on every refactoring and miss real regressions.
 *Checked by:* review.
 
@@ -71,7 +72,7 @@ the real message) and say what was run and what it returned.
 ### TEST-010 — Coverage is measured and static analysis runs where available
 **SHOULD.** The build produces a coverage report. When a code quality server is available (such as SonarQube: the
 organization's, or one started locally), the analysis is sent to it and its quality gate on new code must pass.
-Coverage of new domain and application code is expected at about 80 % of lines by default (a repository sets its own
+Coverage of new business code is expected at about 80 % of lines by default (a repository sets its own
 in `AGENTS.md`); it is a signal read in review, never a reason to write a test that checks nothing (TEST-008).
 *Why:* untested new code shows up before review, not in production.
 *Checked by:* build, quality gate where available, review.

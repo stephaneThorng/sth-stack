@@ -2,6 +2,8 @@
 
 One line per run. *MUST* and *SHOULD* count the items met over the items of the task.
 
+The 0.3.2 runs used the former harness: five tasks on a synthetic copy of `examples/java`.
+
 | Date | Version | Task | Agent and model | MUST | SHOULD | Red flags and notes |
 |---|---|---|---|---|---|---|
 | 2026-12-14 | 0.3.2 | 01 use case: cancel an order | Claude Code 2.1.334 headless, claude-opus-5-5 | 5/5 | 3/3 | None. Order row locked before the decision; concurrency test fails without the lock (checked by the agent). |

@@ -1,6 +1,8 @@
 # Java examples
 
-One small, complete example per building block of the hexagon, on a neutral domain (customers placing orders).
+One small, complete example per building block of `architectures/hexagonal.md`, on a neutral domain (customers
+placing orders). In a repository with another architecture, keep what each example shows for its rules and put the
+code where the repository's architecture says (ARCH-013).
 Imitate the structure, the names and the tests; replace the domain. Where a library is unavoidable, the example is
 illustrated with jOOQ (SQL), Javalin (HTTP) and LangChain4j (LLM tools): keep the shape, use the repository's own
 libraries. Imports and `package` lines are omitted; every class is `@NullMarked` (JAVA-001). The snippets are taken
@@ -35,7 +37,7 @@ public record OrderId(UUID value) {
 ```
 
 ## EX-02 — Use case interface with its command, query and results
-Rules: ARCH-001, CONS-001, CONS-002, CONS-007, PRAC-012, PRAC-015, PRAC-016, JAVA-002, JAVA-003, JAVA-004.
+Rules: HEXA-001, HEXA-004, HEXA-005, CONS-007, PRAC-012, PRAC-015, PRAC-016, JAVA-002, JAVA-003, JAVA-004.
 
 ```java
 @NullMarked
@@ -70,7 +72,7 @@ public interface OrderUseCase {
 ```
 
 ## EX-03 — Domain policy: a pure rule with an injected clock
-Rules: ARCH-002, ARCH-005, CONS-001, PRAC-003, PRAC-011, PRAC-013, JAVA-005, JAVA-009.
+Rules: ARCH-002, ARCH-005, HEXA-004, PRAC-003, PRAC-011, PRAC-013, JAVA-005, JAVA-009.
 
 ```java
 @NullMarked
@@ -105,7 +107,7 @@ public sealed interface OrderDecision {
 ```
 
 ## EX-04 — Service: orchestrates ports inside a transaction, decides nothing
-Rules: ARCH-005, ARCH-006, CONS-001, PRAC-008, PRAC-016, JAVA-004, JAVA-008.
+Rules: ARCH-005, ARCH-006, HEXA-004, PRAC-008, PRAC-016, JAVA-004, JAVA-008.
 
 ```java
 @NullMarked
@@ -146,7 +148,7 @@ public final class OrderService implements OrderUseCase {
 ```
 
 ## EX-05 — Outbound port and its repository adapter (illustrated with jOOQ)
-Rules: ARCH-004, ARCH-005, CONS-001, CONS-002, CONS-006, PRAC-008, PRAC-014 (the port documents its contract).
+Rules: HEXA-003, ARCH-005, HEXA-004, HEXA-005, CONS-006, PRAC-008, PRAC-014 (the port documents its contract).
 
 `Orders` and `Stock` are the table classes. A repository generates them from its schema; the compiled example writes
 them by hand, which is the only difference.
@@ -212,7 +214,7 @@ public final class JooqTransactionAdapter implements TransactionPort {
 ```
 
 ## EX-06 — Inbound HTTP adapter: DTOs, parsing at the boundary, one error mapping (illustrated with Javalin)
-Rules: ARCH-003, ARCH-007, ARCH-011, CONS-002, CONS-007, PRAC-004, PRAC-006, PRAC-015, JAVA-004.
+Rules: HEXA-002, ARCH-007, ARCH-011, HEXA-005, CONS-007, PRAC-004, PRAC-006, PRAC-015, JAVA-004.
 
 ```java
 @NullMarked
@@ -268,7 +270,7 @@ public final class HttpErrors {
 ```
 
 ## EX-07 — Inbound LLM tool: identity bound by the server (illustrated with LangChain4j)
-Rules: ARCH-003, ARCH-007, CONS-007, PRAC-006, PRAC-012, PRAC-015, LLMS-004.
+Rules: HEXA-002, ARCH-007, CONS-007, PRAC-006, PRAC-012, PRAC-015, LLMS-004.
 
 The agent method takes the conversation key as `@MemoryId`; the server builds that key from the authenticated
 caller. Tools receive it through `@ToolMemoryId`, so the model never supplies an identity. `ConversationKey` (a
@@ -408,7 +410,7 @@ class OrderToolsTest {
 ```
 
 ## EX-10 — Architecture test (illustrated with ArchUnit)
-Rules: ARCH-002, ARCH-003, ARCH-004, ARCH-009, CONS-001, TEST-003.
+Rules: ARCH-002, HEXA-002, HEXA-003, ARCH-009, HEXA-004, TEST-003.
 
 ```java
 @AnalyzeClasses(packages = "com.example.order", importOptions = ImportOption.DoNotIncludeTests.class)
@@ -424,7 +426,7 @@ class ArchitectureTest {
     static final ArchRule inboundAdaptersOnlyCallUseCases = noClasses()
             .that().resideInAPackage(INBOUND)
             .should().dependOnClassesThat().resideInAnyPackage(OUTBOUND, PORTS)
-            .because("ARCH-003: every entry point goes through a use case");
+            .because("HEXA-002: every entry point goes through a use case");
 
     // Also: application → domain only; outbound adapters never reach inbound adapters or use cases; adapters never
     // use services; adapter.llm depends on neither side; use cases are interfaces ending with "UseCase", ports with

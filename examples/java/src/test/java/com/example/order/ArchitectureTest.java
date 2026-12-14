@@ -38,41 +38,41 @@ class ArchitectureTest {
     static final ArchRule inboundAdaptersOnlyCallUseCases = noClasses()
             .that().resideInAPackage(INBOUND)
             .should().dependOnClassesThat().resideInAnyPackage(OUTBOUND, PORTS)
-            .because("ARCH-003: every entry point goes through a use case");
+            .because("HEXA-002: every entry point goes through a use case");
 
     @ArchTest
     static final ArchRule outboundAdaptersNeverDriveTheApplication = noClasses()
             .that().resideInAPackage(OUTBOUND)
             .should().dependOnClassesThat().resideInAnyPackage(INBOUND, USE_CASES)
-            .because("ARCH-004: an outbound adapter only implements a port");
+            .because("HEXA-003: an outbound adapter only implements a port");
 
     @ArchTest
     static final ArchRule adaptersNeverUseServices = noClasses()
             .that().resideInAPackage(ADAPTERS)
             .should().dependOnClassesThat().resideInAPackage(SERVICES)
-            .because("ARCH-003, ARCH-004: adapters know interfaces, never their implementation");
+            .because("HEXA-002, HEXA-003: adapters know interfaces, never their implementation");
 
     @ArchTest
     static final ArchRule sharedLlmCodeBelongsToNoSide = noClasses()
             .that().resideInAPackage(SHARED_LLM)
             .should().dependOnClassesThat().resideInAnyPackage(INBOUND, OUTBOUND)
-            .because("ARCH-004: code shared by the tools and the agent depends on neither");
+            .because("HEXA-003: code shared by the tools and the agent depends on neither");
 
     @ArchTest
     static final ArchRule useCasesAreInterfacesNamedUseCase = classes()
             .that().resideInAPackage(USE_CASES).and().areTopLevelClasses()
             .should().beInterfaces().andShould().haveSimpleNameEndingWith("UseCase")
-            .because("CONS-001: the name says the layer");
+            .because("HEXA-004: the name says the layer");
 
     @ArchTest
     static final ArchRule portsAreInterfacesNamedPort = classes()
             .that().resideInAPackage(PORTS).and().areTopLevelClasses()
             .should().beInterfaces().andShould().haveSimpleNameEndingWith("Port")
-            .because("CONS-001: the name says the layer");
+            .because("HEXA-004: the name says the layer");
 
     @ArchTest
     static final ArchRule servicesAreNamedService = classes()
             .that().resideInAPackage(SERVICES).and().areTopLevelClasses()
             .should().haveSimpleNameEndingWith("Service")
-            .because("CONS-001: use case implementations are named XxxService");
+            .because("HEXA-004: use case implementations are named XxxService");
 }

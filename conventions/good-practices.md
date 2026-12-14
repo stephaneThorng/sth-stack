@@ -21,9 +21,9 @@ zone (the business's, not the server's default).
 *Why:* tests control time, and a server in another zone does not move "today".
 *Checked by:* review.
 
-### PRAC-004 — Validate at the boundaries; domain constructors guard invariants
-**MUST.** Inbound adapters reject malformed input (format, required fields). Domain and application types check
-their own invariants in their constructors, so an invalid object cannot exist.
+### PRAC-004 — Validate at the boundaries; business types guard their invariants
+**MUST.** Entry points (HTTP routes, consumers, tools) reject malformed input (format, required fields). Business
+types check their own invariants when they are created, so an invalid value cannot exist.
 *Why:* validation happens once, and everything past the boundary can trust its inputs.
 *Checked by:* review.
 
@@ -41,8 +41,8 @@ from a parameter filled by a language model.
 *Checked by:* review.
 
 ```
-@Tool cancelOrder(userId, orderId)                 ✘  the model can be talked into any userId
-@Tool cancelOrder(orderId)  + userId from context  ✔  the server binds the caller's identity
+tool cancelOrder(userId, orderId)                  ✘  the model can be talked into any userId
+tool cancelOrder(orderId)  + userId from context   ✔  the server binds the caller's identity
 ```
 
 ### PRAC-007 — Logs carry no personal data; levels are consistent
@@ -57,16 +57,16 @@ negative) is protected by a database lock or constraint, inside the transaction,
 *Why:* a check-then-write in application memory always loses a race eventually.
 *Checked by:* review (the test itself is TEST-004).
 
-### PRAC-009 — A cache is a decorator of a port
-**SHOULD.** Cache by wrapping an outbound port in another implementation of the same port, wired in the composition
-root. Never cache inside an inbound adapter or a service.
+### PRAC-009 — A cache wraps the interface it caches
+**SHOULD.** Cache by wrapping the interface of the code that reaches an outside system in another implementation of
+the same interface, wired in the composition place (ARCH-008). Never cache inside an entry point or business code.
 *Why:* caching stays optional, testable and invisible to the business code.
 *Checked by:* review.
 
 ### PRAC-010 — No dead code, no unused abstraction
 **SHOULD.** Delete code that is not called, state that is never read and parameters that are ignored. Do not write
-code "for later". An interface needs two implementations to be a real seam; for a port, the hand-written fake used
-by the tests counts as the second one, so ports stay.
+code "for later". An interface needs two implementations to be a real seam; for an interface to an outside system, the
+hand-written fake used by the tests counts as the second one, so such interfaces stay.
 *Why:* unused code misleads readers and tools into imitating it.
 *Checked by:* review.
 
@@ -90,15 +90,15 @@ I/O. Composition of small functions beats a long method with intermediate mutati
 *Checked by:* review.
 
 ### PRAC-014 — SOLID, made concrete
-**SHOULD.** In this architecture, SOLID means:
-- **S**: one reason to change per class (a service orchestrates one capability; a repository persists one aggregate).
-- **O**: extend by adding a new port implementation or a new result case, not by editing a growing `if` chain.
-- **L**: every implementation of a port honours the contract documented on the port.
-- **I**: one use case interface per capability (the operations on one business concept, such as ordering or
-  menus), never one interface for the whole application.
-- **D**: the application depends on ports it owns; adapters depend on them, never the reverse.
-*Why:* these are the properties that keep the hexagon cheap to change.
-*Checked by:* review, architecture test (for D).
+**SHOULD.** Whatever the architecture, SOLID means:
+- **S**: one reason to change per unit (one business operation orchestrated; one aggregate persisted).
+- **O**: extend by adding a new implementation or a new result case, not by editing a growing `if` chain.
+- **L**: every implementation of an interface honours the contract documented on the interface.
+- **I**: one interface per capability (the operations on one business concept, such as ordering or menus), never
+  one interface for the whole application.
+- **D**: business code depends on interfaces it owns; the code that reaches outside systems implements them.
+*Why:* these are the properties that keep the code cheap to change.
+*Checked by:* review, the repository's dependency check for D (ARCH-009).
 
 ### PRAC-015 — Make illegal states unrepresentable; parse external data at the boundary
 **SHOULD.** Design types so that an invalid combination cannot be built: a closed hierarchy instead of a status field

@@ -2,40 +2,12 @@
 
 The code base should read as if one person wrote it. What to follow, in this order: these conventions, then the
 language's examples file, then the existing code for whatever the first two do not cover. Personal taste comes last,
-and a gap listed in the repository's `docs/DEVIATIONS.md` is never a model.
-
-### CONS-001 — Application naming: `XxxUseCase`, `XxxService`, `XxxPort`
-**SHOULD.** Name application types by their role:
-
-| Element | Name | Example |
-|---|---|---|
-| Use case interface (inbound port), one per capability (PRAC-014) | `<Capability>UseCase` | `OrderUseCase` |
-| Its implementation | `<Capability>Service` | `OrderService` |
-| Outbound port | `<Concept><Role>Port` | `OrderRepositoryPort`, `PaymentGatewayPort` |
-| Pure business rule in the domain | `<Concept>Policy` | `DiscountPolicy` |
-
-*Why:* the name alone says which layer a type belongs to and what it may depend on.
-*Checked by:* architecture test (where the repository has naming rules), review.
-
-### CONS-002 — Adapter naming `<Tech><Concept><Role>`; `XxxCommand`, `XxxQuery`, `XxxResult`
-**SHOULD.** Name adapters after their technology, concept and role, and use case inputs and outputs after their intent:
-
-| Element | Name | Example |
-|---|---|---|
-| Outbound adapter | `<Tech><Concept><Role>` | `SqlOrderRepository`, `StripePaymentGateway` |
-| Inbound adapter | `<Action>Controller`, `<Concept>Tools`, `<Event>Consumer` | `PlaceOrderController` |
-| Write input | `<Action>Command` | `PlaceOrderCommand` |
-| Read input | `<Concept>Query` | `OrderQuery`, `OrderHistoryQuery` |
-| Write output | `<Action>Result` | `PlaceOrderResult` |
-| Read output | `<Concept>Summary` or `<Concept>View` | `OrderSummary` |
-| Adapter data contract | `<Concept>Request`, `<Concept>Response`, `<Concept>Payload` | `PlaceOrderRequest` |
-
-*Why:* consistent names make search and imitation reliable, for people and for tools.
-*Checked by:* review.
+and a gap listed in the repository's `docs/DEVIATIONS.md` is never a model. Naming by architectural role (use cases,
+ports, adapters) is in `architectures/hexagonal.md` (HEXA-004, HEXA-005), for the repositories that follow it.
 
 ### CONS-003 — Find the existing equivalent and imitate it before writing
-**SHOULD.** Before creating anything, check whether an existing method, use case or adapter already does it or can be
-extended. Before creating a class, look at the language's examples file and at the closest existing class of the same
+**SHOULD.** Before creating anything, check whether an existing function, operation or component already does it or can
+be extended. Before creating a class, look at the language's examples file and at the closest existing class of the same
 kind, and follow their structure, naming, error handling and tests. Where they disagree, the examples file wins unless
 the existing class follows a repository-specific rule written in `AGENTS.md`. Never imitate a listed deviation.
 *Why:* consistency comes from imitation; every unjustified variant is one more pattern to learn.
@@ -56,7 +28,7 @@ one owner and is reused from there. Duplicated business logic is extracted follo
 
 ### CONS-006 — Identifiers are value objects, used the same way everywhere
 **SHOULD.** An identifier (`OrderId`, `CustomerId`) is a value object that validates its format once. Pass the value
-object across the application; convert to a raw type only inside the adapter that needs it.
+object across the application; convert to a raw type only at the boundary that needs it.
 *Why:* no layer re-parses or re-validates, and two kinds of identifier cannot be mixed up.
 *Checked by:* review.
 
@@ -68,8 +40,8 @@ consumer) maps results and exceptions to its own protocol in one place.
 *Checked by:* review.
 
 ### CONS-008 — Configuration is read once at startup, passed in, and fails fast when missing
-**MUST.** Read environment and configuration files in the composition root only, into typed configuration objects
-passed to constructors. A missing required value stops the application at startup. No placeholder defaults for
+**MUST.** Read environment and configuration files in the composition place only (ARCH-008), into typed configuration
+objects passed to constructors. A missing required value stops the application at startup. No placeholder defaults for
 secrets or endpoints.
 *Why:* a misconfigured application fails before serving traffic, not at the first request.
 *Checked by:* review.

@@ -22,17 +22,17 @@ const rules: IForbiddenRuleType[] = [
     to: { pathNot: [APPLICATION, DOMAIN] },
   },
   {
-    name: 'ARCH-003 inbound adapters only call use cases',
+    name: 'HEXA-002 inbound adapters only call use cases',
     from: { path: INBOUND },
     to: { path: [OUTBOUND, PORTS] },
   },
   {
-    name: 'ARCH-004 an outbound adapter only implements a port',
+    name: 'HEXA-003 an outbound adapter only implements a port',
     from: { path: OUTBOUND },
     to: { path: [INBOUND, USE_CASES] },
   },
   {
-    name: 'ARCH-003 ARCH-004 adapters never use services',
+    name: 'HEXA-002 HEXA-003 adapters never use services',
     from: { path: '^src/adapter/' },
     to: { path: SERVICES },
   },
@@ -60,7 +60,7 @@ describe('architecture', () => {
     expect(await violations()).toEqual([]);
   });
 
-  it('should name the files after their layer (CONS-001)', async () => {
+  it('should name the files after their layer (HEXA-004)', async () => {
     expect((await filesIn('src/application/usecase')).filter((name) => !name.endsWith('-use-case.ts'))).toEqual([]);
     expect((await filesIn('src/application/port/outbound')).filter((name) => !name.endsWith('-port.ts'))).toEqual([]);
     expect((await filesIn('src/application')).filter((name) => !name.endsWith('-service.ts'))).toEqual([]);

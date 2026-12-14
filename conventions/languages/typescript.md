@@ -4,13 +4,13 @@ Concrete TypeScript rules for repositories written in TypeScript on Node.js (26 
 or more rules of the core; read the core first. Read this file before changing any TypeScript code;
 `typescript-examples.md` shows them applied, with the same building blocks and numbers as the other languages.
 
-### TSCR-001 — The compiler is strict, `any` is forbidden, and the type-aware lint fails the check
-**MUST.** `tsconfig.json` sets `strict`, `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes`. The lint runs
-typescript-eslint's `strictTypeChecked` rules, so `any` and its unsafe uses fail the check. Unknown data is `unknown`
-until a schema parses it (TSCR-006).
+### TSCR-001 — The compiler is strict and `any` is forbidden
+**MUST.** `tsconfig.json` sets `strict`, `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes`. No `any`:
+unknown data is `unknown` until a schema parses it (TSCR-006). When the repository runs typescript-eslint, its
+`strictTypeChecked` rules make `any` and its unsafe uses fail the check.
 *Implements:* PRAC-001, PRAC-015
 *Why:* the types are the null checker and the first test; `any` switches both off without a trace.
-*Checked by:* build (`tsc --noEmit`, `eslint .`).
+*Checked by:* build (`tsc --noEmit`; `eslint .` when the repository has it), review.
 
 ### TSCR-002 — Absence is `undefined`; a lookup returns `T | undefined`, never `null`
 **SHOULD.** Use `undefined` for an absent value and an optional field (`detail?: string`). Use `null` only where an
